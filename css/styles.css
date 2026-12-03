@@ -286,6 +286,9 @@ button {
 }
 
 .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.94rem;
   font-weight: 500;
   color: var(--text-secondary);
@@ -306,12 +309,25 @@ button {
   transition: transform var(--transition);
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link.active {
   color: var(--text-primary);
+  font-weight: 600;
 }
 
-.nav-link:hover::after {
+.nav-link:hover::after,
+.nav-link.active::after {
   transform: scaleX(1);
+}
+
+.nav-count-pill {
+  background-color: var(--accent-soft);
+  color: var(--accent-hover);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  line-height: 1.2;
 }
 
 .header-actions {
@@ -562,6 +578,10 @@ button {
   transition: transform 700ms ease;
 }
 
+.hero-img-cocker {
+  object-position: center 22%;
+}
+
 .hero-image-frame:hover .hero-img {
   transform: scale(1.03);
 }
@@ -657,8 +677,145 @@ button {
 
 .category-cards {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+}
+
+/* ==========================================================================
+   SECCIÓN DESTACADOS EN INICIO, BANNER BIENESTAR Y CABECERA DE TIENDA
+   ========================================================================== */
+.featured-section {
+  padding: 28px 0 72px;
+}
+
+.featured-cta-wrap {
+  margin-top: 34px;
+  text-align: center;
+}
+
+.wellness-section {
+  padding: 0 0 78px;
+}
+
+.wellness-banner {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 42px 46px;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 36px;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.wellness-content h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.7vw, 2.2rem);
+  line-height: 1.18;
+  margin: 0 0 12px;
+}
+
+.wellness-content p {
+  margin: 0 0 22px;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+.wellness-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.wellness-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wellness-stat {
+  background-color: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+}
+
+.wellness-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--accent-hover);
+}
+
+.wellness-stat span {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* Cabecera editorial de la página Tienda (tienda.html) */
+.shop-hero {
+  background-color: var(--bg-warm);
+  border-bottom: 1px solid var(--border);
+  padding: 36px 0 38px;
+}
+
+.shop-hero-inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.breadcrumb a:hover {
+  color: var(--accent);
+}
+
+.shop-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 2.95rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+}
+
+.shop-hero-sub {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+.shop-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.shop-info-chip {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.shop-catalog-section {
+  padding-top: 40px;
 }
 
 .category-card {
@@ -2133,7 +2290,7 @@ button {
   }
 
   .category-cards {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
@@ -2147,9 +2304,14 @@ button {
   }
 
   .hero-grid,
-  .story-grid {
+  .story-grid,
+  .wellness-banner {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 32px;
+  }
+
+  .wellness-banner {
+    padding: 28px 24px;
   }
 
   .hero {

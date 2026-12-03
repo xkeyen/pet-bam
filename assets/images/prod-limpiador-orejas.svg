@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#FAF6EF"/>
+      <stop offset="100%" stop-color="#ECE2D4"/>
+    </radialGradient>
+    <linearGradient id="frosted" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D9D3C7"/>
+      <stop offset="25%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#F2ECE2"/>
+      <stop offset="100%" stop-color="#CFC6B8"/>
+    </linearGradient>
+    <filter id="sh4" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+
+  <ellipse cx="400" cy="662" rx="145" ry="26" fill="#7D6852" opacity="0.22" filter="url(#sh4)"/>
+
+  <!-- Botanical Aloe Leaf Behind -->
+  <g transform="translate(175, 420) rotate(-28)">
+    <path d="M10 200 C25 110 65 30 120 0 C115 80 95 155 55 215 Z" fill="#5D856E"/>
+    <path d="M40 205 C62 125 90 55 118 8" stroke="#A6C8B3" stroke-width="2" fill="none" opacity="0.6"/>
+  </g>
+
+  <!-- Minimalist Nozzle Ear Cleaner Bottle -->
+  <g transform="translate(292, 110)">
+    <!-- Soft Anatomical Nozzle Tip -->
+    <path d="M98 0 C104 0 112 0 118 0 L132 82 L84 82 Z" fill="#EFE7DB" stroke="#D7CBB9" stroke-width="1.5"/>
+    <!-- Terracotta Collar -->
+    <rect x="70" y="80" width="76" height="34" rx="8" fill="#C86D51"/>
+
+    <!-- Bottle Body -->
+    <path d="M72 114 C72 146 22 160 22 214 L22 505 C22 530 42 548 68 548 L148 548 C174 548 194 530 194 505 L194 214 C194 160 144 146 144 114 Z" fill="url(#frosted)" stroke="#DDD2C2" stroke-width="2"/>
+    <rect x="44" y="210" width="18" height="295" rx="9" fill="#FFFFFF" opacity="0.7"/>
+
+    <!-- Minimalist Label -->
+    <rect x="34" y="234" width="148" height="240" rx="12" fill="#FFFDF9" stroke="#E5D9C8" stroke-width="1.5"/>
+    <text x="108" y="264" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" letter-spacing="2.2" fill="#B25A3F">BAMBI BOUTIQUE</text>
+
+    <text x="108" y="308" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#231F1D">Limpiador</text>
+    <text x="108" y="335" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#4D705E">Auricular</text>
+
+    <line x1="60" y1="354" x2="156" y2="354" stroke="#E5D9C8" stroke-width="1.2"/>
+    <text x="108" y="382" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#6E645E">Aloe Vera &amp; Caléndula</text>
+    <text x="108" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#6E645E">Sin Alcohol · Suave</text>
+
+    <rect x="52" y="424" width="112" height="24" rx="12" fill="#F7E6DF"/>
+    <text x="108" y="440" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" fill="#B25A3F">IDEAL COCKER</text>
+  </g>
+
+  <!-- Calendula Flower Accent -->
+  <g transform="translate(545, 595)">
+    <circle cx="0" cy="0" r="34" fill="#F2B441" opacity="0.9"/>
+    <circle cx="0" cy="0" r="24" fill="#E38E2C"/>
+    <circle cx="0" cy="0" r="11" fill="#A8531A"/>
+  </g>
+</svg>

@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bambi Boutique — Tienda de Productos para Perros</title>
+  <title>Bambi Boutique Perú — Tienda de Productos y Vitaminas para Perros</title>
   <meta
     name="description"
-    content="Bambi Boutique: accesorios, camas ortopédicas, paseos, snacks naturales y cuidado premium para tu mejor amigo. Haz tu pedido directo por WhatsApp."
+    content="Bambi Boutique Perú: vitaminas, suplementos, arneses, camas ortopédicas, cuidado para Cocker Spaniel y snacks naturales para tu perro. Precios en Soles y pedidos por WhatsApp."
   />
 
-  <!-- Tipografías boutique (con fallback elegante si se abre sin conexión) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -19,13 +18,13 @@
 
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body>
+<body data-page="home">
   <!-- Barra superior de anuncios -->
   <div class="announcement-bar" role="region" aria-label="Promociones">
     <div class="container announcement-inner">
       <span class="announcement-pill">Envío gratis</span>
       <p id="announcement-text">
-        En pedidos superiores a <strong>$60.00</strong> · Compra fácil y atención directa por WhatsApp
+        En pedidos desde <strong>S/ 180.00</strong> · Envíos a Lima y todo el Perú por WhatsApp
       </p>
     </div>
   </div>
@@ -33,60 +32,47 @@
   <!-- Navegación principal -->
   <header class="site-header" id="inicio">
     <div class="container header-inner">
-      <a href="#inicio" class="brand" aria-label="Bambi Boutique Inicio">
+      <a href="index.html" class="brand" aria-label="Bambi Boutique Inicio">
         <span class="brand-mark" aria-hidden="true">
-          <!-- Emblema minimalista inspirado en Bambi (orejitas + huellita cálida) -->
           <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
             <rect width="40" height="40" rx="12" fill="currentColor" fill-opacity="0.12" />
-            <path
-              d="M12.5 11.5C10 12.2 9.5 15.8 11.8 18C12.8 18.9 14.3 18.6 15 17.5C15.9 16 15.4 10.7 12.5 11.5Z"
-              fill="currentColor"
-            />
-            <path
-              d="M27.5 11.5C30 12.2 30.5 15.8 28.2 18C27.2 18.9 25.7 18.6 25 17.5C24.1 16 24.6 10.7 27.5 11.5Z"
-              fill="currentColor"
-            />
-            <path
-              d="M20 15.5C15.6 15.5 12.5 19.1 12.5 23.3C12.5 27.2 15.7 29.8 20 29.8C24.3 29.8 27.5 27.2 27.5 23.3C27.5 19.1 24.4 15.5 20 15.5Z"
-              stroke="currentColor"
-              stroke-width="2.1"
-            />
+            <path d="M12.5 11.5C10 12.2 9.5 15.8 11.8 18C12.8 18.9 14.3 18.6 15 17.5C15.9 16 15.4 10.7 12.5 11.5Z" fill="currentColor" />
+            <path d="M27.5 11.5C30 12.2 30.5 15.8 28.2 18C27.2 18.9 25.7 18.6 25 17.5C24.1 16 24.6 10.7 27.5 11.5Z" fill="currentColor" />
+            <path d="M20 15.5C15.6 15.5 12.5 19.1 12.5 23.3C12.5 27.2 15.7 29.8 20 29.8C24.3 29.8 27.5 27.2 27.5 23.3C27.5 19.1 24.4 15.5 20 15.5Z" stroke="currentColor" stroke-width="2.1" />
             <circle cx="17.2" cy="22.1" r="1.25" fill="currentColor" />
             <circle cx="22.8" cy="22.1" r="1.25" fill="currentColor" />
-            <path
-              d="M18.6 25.2C19.3 26.1 20.7 26.1 21.4 25.2"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-            />
+            <path d="M18.6 25.2C19.3 26.1 20.7 26.1 21.4 25.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
           </svg>
         </span>
         <span class="brand-text">
           <span class="brand-name">Bambi Boutique</span>
-          <span class="brand-sub">Boutique Canina</span>
+          <span class="brand-sub">Boutique Canina · Perú</span>
         </span>
       </a>
 
       <nav class="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link active" aria-current="page">Inicio</a>
+        <a href="tienda.html" class="nav-link">
+          Tienda <span class="nav-count-pill" id="nav-products-count">16</span>
+        </a>
         <a href="#categorias" class="nav-link">Categorías</a>
-        <a href="#tienda" class="nav-link">Tienda</a>
-        <a href="#historia" class="nav-link">Nuestra Historia</a>
+        <a href="#historia" class="nav-link">Historia de Bambi</a>
         <a href="#resenas" class="nav-link">Reseñas</a>
       </nav>
 
       <div class="header-actions">
-        <button
-          type="button"
+        <a
+          href="tienda.html?favoritos=1"
           class="icon-btn"
           id="wishlist-filter-nav"
-          aria-label="Ver favoritos"
+          aria-label="Ver favoritos en la tienda"
           title="Mis favoritos"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
           <span class="count-dot hidden" id="wishlist-count-badge">0</span>
-        </button>
+        </a>
 
         <button
           type="button"
@@ -122,39 +108,42 @@
     <!-- Menú móvil desplegable -->
     <div class="mobile-nav" id="mobile-nav" hidden>
       <div class="container mobile-nav-links">
+        <a href="index.html" class="mobile-link">Inicio</a>
+        <a href="tienda.html" class="mobile-link">Tienda (Todos los productos)</a>
         <a href="#categorias" class="mobile-link">Categorías</a>
-        <a href="#tienda" class="mobile-link">Tienda</a>
-        <a href="#historia" class="mobile-link">Nuestra Historia</a>
+        <a href="#historia" class="mobile-link">Historia de Bambi</a>
         <a href="#resenas" class="mobile-link">Reseñas</a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero Editorial -->
+    <!-- Hero Editorial con Bambi (Cocker Spaniel) -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            Colección 2026 · Inspirada en Bambi
+            Boutique Canina en Perú · Inspirada en Bambi (Cocker Spaniel)
           </div>
           <h1 class="hero-title">
-            Diseño cálido y seguro para <em>consentir</em> a tu mejor amigo.
+            Todo para cuidar y <em>consentir</em> a tu mejor amigo.
           </h1>
           <p class="hero-subtitle">
-            Accesorios ergonómicos, camas tipo nube, snacks artesanales y cuidado botánico seleccionados con amor para hacer cada día más feliz.
+            Vitaminas diarias, Omega-3 para pelaje brillante, cuidado especial para orejas largas, arneses ergonómicos y camas tipo nube. Compra fácil en <strong>Soles (S/)</strong> directo por WhatsApp.
           </p>
 
           <div class="hero-cta-row">
-            <a href="#tienda" class="btn btn-primary btn-lg">
-              Explorar tienda
+            <a href="tienda.html" class="btn btn-primary btn-lg">
+              Ir a la Tienda
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
                 <line x1="5" y1="12" x2="19" y2="12"></line>
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
-            <a href="#historia" class="btn btn-secondary btn-lg">Conoce a Bambi</a>
+            <a href="tienda.html?cat=Salud+%26+Vitaminas" class="btn btn-secondary btn-lg">
+              Ver Vitaminas y Salud
+            </a>
           </div>
 
           <div class="hero-trust">
@@ -165,7 +154,7 @@
                   <polyline points="9 12 11 14 15 10"></polyline>
                 </svg>
               </span>
-              <span>Materiales 100% Pet-Safe</span>
+              <span>Fórmulas 100% Pet-Safe</span>
             </div>
             <div class="trust-item">
               <span class="trust-icon" aria-hidden="true">
@@ -173,7 +162,7 @@
                   <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
                 </svg>
               </span>
-              <span>Pedido directo por WhatsApp</span>
+              <span>Pedidos por WhatsApp</span>
             </div>
             <div class="trust-item">
               <span class="trust-icon" aria-hidden="true">
@@ -184,7 +173,7 @@
                   <circle cx="18.5" cy="18.5" r="2.5"></circle>
                 </svg>
               </span>
-              <span>Empaque cuidado con amor</span>
+              <span>Envíos a todo el Perú</span>
             </div>
           </div>
         </div>
@@ -192,140 +181,148 @@
         <div class="hero-media">
           <div class="hero-image-frame">
             <img
-              src="assets/images/hero-bambi.jpg"
-              alt="Perrito estilo Bambi descansando feliz con su arnés terracota de Bambi Boutique"
-              class="hero-img"
+              src="assets/images/bambi-cocker.jpg"
+              alt="Cocker Spaniel dorado que inspira a Bambi Boutique"
+              class="hero-img hero-img-cocker"
             />
           </div>
 
           <div class="hero-float-card">
             <div class="float-stars" aria-label="5 de 5 estrellas">★★★★★</div>
-            <p class="float-title">Aprobado por Bambi</p>
-            <p class="float-meta">4.9/5 · +380 perritos felices</p>
+            <p class="float-title">Aprobado por Bambi 🐾</p>
+            <p class="float-meta">Cocker Spaniel · +420 perritos felices en Perú</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Categorías interactivas -->
+    <!-- Categorías interactivas (redirigen directo a tienda.html?cat=...) -->
     <section class="categories-section" id="categorias">
       <div class="container">
         <div class="section-header-inline">
           <div>
-            <span class="section-kicker">Explora por momento</span>
-            <h2 class="section-title">Categorías pensadas para su rutina</h2>
+            <span class="section-kicker">Explora por necesidad</span>
+            <h2 class="section-title">Categorías pensadas para su bienestar</h2>
           </div>
-          <a href="#tienda" class="text-link" id="view-all-cat-link">Ver todo el catálogo →</a>
+          <a href="tienda.html" class="text-link">Ver todo el catálogo →</a>
         </div>
 
         <div class="category-cards" id="category-cards">
-          <!-- Generado dinámicamente desde JS para reflejar conteo real -->
+          <!-- Generado dinámicamente con enlaces hacia tienda.html?cat=... -->
         </div>
       </div>
     </section>
 
-    <!-- Catálogo de productos -->
-    <section class="catalog-section" id="tienda">
+    <!-- Destacados / Más vendidos (preview de 4 productos con link a la página Tienda) -->
+    <section class="featured-section" id="destacados">
       <div class="container">
-        <div class="catalog-header">
+        <div class="section-header-inline">
           <div>
-            <span class="section-kicker">Nuestra selección</span>
-            <h2 class="section-title">Favoritos de Bambi Boutique</h2>
+            <span class="section-kicker">Los favoritos de la manada</span>
+            <h2 class="section-title">Más vendidos de Bambi Boutique</h2>
           </div>
-          <p class="catalog-count-label" id="results-counter">Mostrando 10 productos</p>
+          <a href="tienda.html" class="text-link">Explorar los 16 productos →</a>
         </div>
 
-        <!-- Barra de filtros, búsqueda y ordenamiento -->
-        <div class="catalog-toolbar">
-          <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filtrar por categoría">
-            <!-- Pills generadas dinámicamente -->
-          </div>
-
-          <div class="toolbar-controls">
-            <div class="search-field">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <input
-                type="search"
-                id="search-input"
-                placeholder="Buscar arnés, cama, snacks..."
-                aria-label="Buscar productos"
-              />
-            </div>
-
-            <select id="sort-select" class="sort-select" aria-label="Ordenar productos">
-              <option value="featured">Destacados</option>
-              <option value="price-asc">Precio: menor a mayor</option>
-              <option value="price-desc">Precio: mayor a menor</option>
-              <option value="rating">Mejor valorados</option>
-            </select>
-          </div>
+        <div class="product-grid" id="featured-grid">
+          <!-- 4 productos destacados renderizados con las mismas tarjetas -->
         </div>
 
-        <!-- Grilla de productos -->
-        <div class="product-grid" id="product-grid">
-          <!-- Renderizado dinámicamente -->
-        </div>
-
-        <!-- Estado vacío cuando no hay resultados -->
-        <div class="empty-catalog" id="empty-catalog" hidden>
-          <div class="empty-icon" aria-hidden="true">🐾</div>
-          <h3>No encontramos productos con ese filtro</h3>
-          <p>Prueba otra categoría o limpia tu búsqueda para explorar toda la boutique.</p>
-          <button type="button" class="btn btn-secondary" id="reset-filters-btn">
-            Ver todos los productos
-          </button>
+        <div class="featured-cta-wrap">
+          <a href="tienda.html" class="btn btn-primary btn-lg">
+            Ver catálogo completo en la Tienda (16 productos)
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- Historia de marca ("Inspirado en Bambi") -->
+    <!-- Bloque destacado de Salud, Vitaminas y Cuidado Cocker -->
+    <section class="wellness-section">
+      <div class="container">
+        <div class="wellness-banner">
+          <div class="wellness-content">
+            <span class="section-kicker">Nueva línea de bienestar</span>
+            <h2>Vitaminas, Omega-3 y cuidado especial para orejas largas</h2>
+            <p>
+              Porque un perrito sano disfruta más cada paseo: sumamos multivitamínicos masticables con probióticos, aceite de salmón prensado en frío, condroprotectores articulares y limpiador auricular botánico sin alcohol ideal para Cocker Spaniel.
+            </p>
+            <div class="wellness-actions">
+              <a href="tienda.html?cat=Salud+%26+Vitaminas" class="btn btn-primary">
+                Ver Salud &amp; Vitaminas
+              </a>
+              <a href="tienda.html?cat=Cuidado" class="btn btn-secondary">
+                Ver Cuidado e Higiene
+              </a>
+            </div>
+          </div>
+
+          <div class="wellness-highlights">
+            <div class="wellness-stat">
+              <strong>S/ 42 – S/ 229</strong>
+              <span>Precios transparentes en Soles</span>
+            </div>
+            <div class="wellness-stat">
+              <strong>100% Natural</strong>
+              <span>Sin colorantes ni químicos agresivos</span>
+            </div>
+            <div class="wellness-stat">
+              <strong>Yape / Plin / Transf.</strong>
+              <span>Coordina tu pago directo en WhatsApp</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Historia de marca ("Inspirado en Bambi, nuestro Cocker Spaniel") -->
     <section class="story-section" id="historia">
       <div class="container story-grid">
         <div class="story-media">
           <div class="story-img-wrap">
             <img
-              src="assets/images/story-bambi.jpg"
-              alt="Bambi descansando sobre una manta tejida color crema bajo luz cálida"
+              src="assets/images/hero-bambi.jpg"
+              alt="Perrito luciendo el arnés terracota ergonómico de Bambi Boutique"
             />
           </div>
           <div class="story-quote-badge">
-            <span>“Cada producto pasa primero la prueba de comodidad y cariño de Bambi.”</span>
+            <span>“Cada producto pasa primero la prueba de comodidad, pelaje sedoso y cariño de Bambi.”</span>
           </div>
         </div>
 
         <div class="story-content">
           <span class="section-kicker">Nuestra esencia</span>
-          <h2 class="section-title">Nacimos del amor incondicional por Bambi</h2>
+          <h2 class="section-title">Nacimos del amor por Bambi, nuestro Cocker Spaniel</h2>
           <p class="story-text">
-            Cuando buscábamos accesorios para Bambi, casi siempre teníamos que elegir entre productos bonitos pero incómodos, o resistentes pero sin estilo. Así nació <strong>Bambi Boutique</strong>: una curaduría honesta de artículos duraderos, ergonómicos y con una estética cálida que combina con tu hogar.
+            Quienes comparten su vida con un Cocker Spaniel saben lo especiales que son: orejitas largas que necesitan cuidado suave, un pelaje brillante que merece buena nutrición con Omega-3 y energía infinita para pasear. Así nació <strong>Bambi Boutique</strong> en Perú.
           </p>
           <p class="story-text">
-            No usamos procesos complicados: armas tu carrito con calma y finalizas directamente con nosotros por WhatsApp para recibir asesoría real en tallas, grabado personalizado y envío rápido.
+            Seleccionamos solo vitaminas confiables, snacks artesanales, arneses antitirones y camas súper cómodas. Armas tu carrito con calma en la tienda y confirmas tu pedido directo con nosotros por WhatsApp con asesoría real.
           </p>
 
           <div class="pillars-grid">
             <div class="pillar-card">
               <div class="pillar-icon" aria-hidden="true">✦</div>
               <h4>Calidad seleccionada</h4>
-              <p>Telas transpirables, cerámica segura e ingredientes naturales.</p>
+              <p>Suplementos pet-safe, telas transpirables e ingredientes naturales.</p>
             </div>
             <div class="pillar-card">
               <div class="pillar-icon" aria-hidden="true">♥</div>
               <h4>Asesoría humana</h4>
-              <p>Te ayudamos por WhatsApp a elegir la talla ideal para tu perro.</p>
+              <p>Te ayudamos por WhatsApp con tallas, dosis y recomendaciones.</p>
             </div>
             <div class="pillar-card">
               <div class="pillar-icon" aria-hidden="true">❀</div>
               <h4>Empaque regalo</h4>
-              <p>Cada pedido llega hermoso, perfumado y listo para sorprender.</p>
+              <p>Cada pedido llega hermoso y listo para engreír a tu perrito.</p>
             </div>
             <div class="pillar-card">
               <div class="pillar-icon" aria-hidden="true">✓</div>
-              <h4>Cambio sin estrés</h4>
-              <p>¿No le quedó la talla? Lo gestionamos rápido y sin enredos.</p>
+              <h4>Envíos a todo el Perú</h4>
+              <p>Delivery rápido en Lima Metropolitana y envíos seguros a provincias.</p>
             </div>
           </div>
         </div>
@@ -336,7 +333,7 @@
     <section class="reviews-section" id="resenas">
       <div class="container">
         <div class="section-header-center">
-          <span class="section-kicker">La manada feliz</span>
+          <span class="section-kicker">La manada feliz en Perú</span>
           <h2 class="section-title">Lo que dicen las familias Bambi</h2>
         </div>
 
@@ -344,13 +341,13 @@
           <article class="review-card">
             <div class="review-stars" aria-label="5 estrellas">★★★★★</div>
             <p class="review-quote">
-              “El arnés Bambi Walk le quedó divino a Milo y ya no jala en los paseos. Me encantó lo fácil que fue confirmar la talla directo por WhatsApp.”
+              “El aceite de salmón y el limpiador de orejas le cambiaron la vida a mi Cocker. El pelaje le brilla increíble y el pedido llegó el mismo día a Miraflores.”
             </p>
             <div class="review-author">
               <span class="author-avatar">CM</span>
               <div>
-                <strong>Camila M.</strong>
-                <span>Mamá de Milo · Compra verificada</span>
+                <strong>Camila M. · Lima</strong>
+                <span>Mamá de Toby (Cocker) · Compra verificada</span>
               </div>
             </div>
           </article>
@@ -358,12 +355,12 @@
           <article class="review-card">
             <div class="review-stars" aria-label="5 estrellas">★★★★★</div>
             <p class="review-quote">
-              “La cama nube es demasiado suave, Coco no se baja de ahí desde el primer día. Además se ve preciosa en la sala y el empaque llegó impecable.”
+              “Pedí las vitaminas Bambi Vital y la cama nube ortopédica. Todo súper bonito, pagué con Yape coordinando por WhatsApp y la atención fue un 10.”
             </p>
             <div class="review-author">
               <span class="author-avatar">VR</span>
               <div>
-                <strong>Valentina R.</strong>
+                <strong>Valentina R. · Surco</strong>
                 <span>Mamá de Coco · Compra verificada</span>
               </div>
             </div>
@@ -372,12 +369,12 @@
           <article class="review-card">
             <div class="review-stars" aria-label="5 estrellas">★★★★★</div>
             <p class="review-quote">
-              “Pedí los snacks de salmón, el bálsamo de patitas y la bandana con plaquita grabada. Atención súper cálida y entrega rapidísima.”
+              “Compré el arnés terracota, los snacks de salmón y la bandana con plaquita grabada. Llegó perfecto hasta Arequipa y a Luna le encantó todo.”
             </p>
             <div class="review-author">
               <span class="author-avatar">AL</span>
               <div>
-                <strong>Andrés L.</strong>
+                <strong>Andrés L. · Arequipa</strong>
                 <span>Papá de Luna · Compra verificada</span>
               </div>
             </div>
@@ -391,10 +388,10 @@
       <div class="container">
         <div class="whatsapp-cta-box">
           <div class="whatsapp-cta-text">
-            <span class="section-kicker light">Atención personalizada</span>
-            <h2>¿Dudas con la talla o buscas un regalo especial?</h2>
+            <span class="section-kicker light">Atención personalizada en Perú</span>
+            <h2>¿Dudas con la talla o qué vitamina necesita tu perro?</h2>
             <p>
-              Escríbenos directamente por WhatsApp. Cuéntanos la raza o el peso de tu perrito y te recomendamos las mejores opciones al instante.
+              Escríbenos directamente por WhatsApp. Cuéntanos su raza, edad o peso y te recomendamos las mejores opciones al instante.
             </p>
           </div>
           <button type="button" class="btn btn-whatsapp btn-lg" id="direct-whatsapp-btn">
@@ -412,7 +409,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a href="#inicio" class="brand">
+        <a href="index.html" class="brand">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
               <rect width="40" height="40" rx="12" fill="currentColor" fill-opacity="0.14" />
@@ -426,37 +423,37 @@
           </span>
           <span class="brand-text">
             <span class="brand-name">Bambi Boutique</span>
-            <span class="brand-sub">Hecho con amor canino</span>
+            <span class="brand-sub">Hecho con amor canino · Perú</span>
           </span>
         </a>
         <p class="footer-desc">
-          Productos cuidadosamente elegidos para el bienestar, comodidad y estilo de tu perrito.
+          Productos, vitaminas y cuidado cuidadosamente elegidos para el bienestar y estilo de tu perrito.
         </p>
       </div>
 
       <div class="footer-col">
         <h4>Explorar</h4>
         <ul>
-          <li><a href="#tienda">Todos los productos</a></li>
-          <li><a href="#categorias">Categorías</a></li>
+          <li><a href="tienda.html">Tienda completa (16)</a></li>
+          <li><a href="tienda.html?cat=Salud+%26+Vitaminas">Salud &amp; Vitaminas</a></li>
           <li><a href="#historia">Historia de Bambi</a></li>
           <li><a href="#resenas">Testimonios</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Atención</h4>
+        <h4>Atención Perú</h4>
         <ul>
-          <li id="footer-hours">Lun a Sáb · 9:00 AM – 7:00 PM</li>
-          <li id="footer-city">Envíos a todo el país</li>
-          <li id="footer-email">hola@bambiboutique.com</li>
-          <li id="footer-ig">@bambiboutique.pet</li>
+          <li id="footer-hours">Lun a Sáb · 9:00 AM – 8:00 PM</li>
+          <li id="footer-city">Lima y envíos a todo el Perú</li>
+          <li id="footer-email">hola@bambiboutique.pe</li>
+          <li id="footer-ig">@bambiboutique.pe</li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4>Club Bambi</h4>
-        <p class="footer-club-text">Déjanos tu correo para enterarte de nuevos lanzamientos y ofertas.</p>
+        <p class="footer-club-text">Déjanos tu correo para recibir novedades, tips para perros y promociones.</p>
         <form class="club-form" id="club-form">
           <input type="email" placeholder="tu@correo.com" required aria-label="Correo electrónico" />
           <button type="submit" class="btn btn-primary btn-sm">Unirme</button>
@@ -465,8 +462,8 @@
     </div>
 
     <div class="container footer-bottom">
-      <p>© <span id="footer-year">2026</span> Bambi Boutique. Todos los derechos reservados.</p>
-      <p>Hecho con 🐾 para perros felices.</p>
+      <p>© <span id="footer-year">2026</span> Bambi Boutique Perú. Todos los derechos reservados.</p>
+      <p>Precios en Soles (S/) · Hecho con 🐾 para perros felices.</p>
     </div>
   </footer>
 
@@ -483,18 +480,9 @@
     </svg>
   </button>
 
-  <!-- ========================================================
-       DRAWER DEL CARRITO DE COMPRAS
-       ======================================================== -->
+  <!-- DRAWER DEL CARRITO DE COMPRAS -->
   <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
-  <aside
-    class="cart-drawer"
-    id="cart-drawer"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="cart-drawer-title"
-    hidden
-  >
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
     <div class="cart-header">
       <div>
         <h2 id="cart-drawer-title">Tu Carrito</h2>
@@ -508,29 +496,25 @@
       </button>
     </div>
 
-    <!-- Barra de progreso de envío gratis -->
     <div class="shipping-meter" id="shipping-meter">
       <p class="shipping-meter-text" id="shipping-meter-text">
-        Agrega <strong>$60.00</strong> para obtener envío gratis
+        Envío gratis en pedidos desde <strong>S/ 180.00</strong>
       </p>
       <div class="shipping-bar-track">
         <div class="shipping-bar-fill" id="shipping-bar-fill" style="width: 0%"></div>
       </div>
     </div>
 
-    <!-- Lista de items en el carrito -->
     <div class="cart-body" id="cart-body">
       <div class="cart-items" id="cart-items"></div>
 
-      <!-- Carrito vacío -->
       <div class="cart-empty" id="cart-empty">
         <div class="cart-empty-illustration" aria-hidden="true">🛍️</div>
         <h3>Tu carrito está esperando a tu perrito</h3>
-        <p>Explora nuestros accesorios, camas y snacks favoritos para empezar tu pedido.</p>
-        <button type="button" class="btn btn-primary" id="cart-browse-btn">Explorar productos</button>
+        <p>Explora nuestra tienda con vitaminas, accesorios, camas y snacks para empezar tu pedido.</p>
+        <a href="tienda.html" class="btn btn-primary" id="cart-browse-btn">Ir a la Tienda</a>
       </div>
 
-      <!-- Datos opcionales para enriquecer el pedido de WhatsApp -->
       <div class="cart-customer-form" id="cart-customer-form" hidden>
         <div class="form-section-title">
           <span>Datos para tu pedido</span>
@@ -540,7 +524,7 @@
         <div class="form-row-2">
           <label class="field-group">
             <span>Tu nombre</span>
-            <input type="text" id="cust-name" placeholder="Ej. Laura" autocomplete="name" />
+            <input type="text" id="cust-name" placeholder="Ej. Valeria" autocomplete="name" />
           </label>
           <label class="field-group">
             <span>Nombre de tu perro 🐾</span>
@@ -552,37 +536,37 @@
           <label class="field-group">
             <span>Entrega</span>
             <select id="cust-delivery">
-              <option value="Envío a domicilio">Envío a domicilio</option>
-              <option value="Retiro en tienda">Retiro en tienda</option>
+              <option value="Delivery en Lima">Delivery en Lima</option>
+              <option value="Envío a provincia (Shalom / Olva)">Envío a provincia</option>
+              <option value="Recojo en tienda">Recojo en tienda</option>
             </select>
           </label>
           <label class="field-group">
-            <span>Ciudad / Dirección</span>
-            <input type="text" id="cust-address" placeholder="Ej. Barrio Centro..." />
+            <span>Distrito / Ciudad</span>
+            <input type="text" id="cust-address" placeholder="Ej. Miraflores, Lima" />
           </label>
         </div>
 
         <label class="field-group">
-          <span>Notas (grabado, color o dudas)</span>
-          <input type="text" id="cust-notes" placeholder="Ej. Grabar 'Bambi' en la plaquita" />
+          <span>Notas (grabado, pago Yape/Plin o dudas)</span>
+          <input type="text" id="cust-notes" placeholder="Ej. Pago por Yape · Grabar 'Bambi'" />
         </label>
       </div>
     </div>
 
-    <!-- Footer del carrito con resumen y botón WhatsApp -->
     <div class="cart-footer" id="cart-footer" hidden>
       <div class="cart-summary-rows">
         <div class="summary-row">
           <span>Subtotal</span>
-          <strong id="cart-subtotal">$0.00</strong>
+          <strong id="cart-subtotal">S/ 0.00</strong>
         </div>
         <div class="summary-row">
           <span>Envío estimado</span>
-          <span id="cart-shipping">$5.90</span>
+          <span id="cart-shipping">S/ 15.00</span>
         </div>
         <div class="summary-row total-row">
           <span>Total estimado</span>
-          <strong id="cart-total">$0.00</strong>
+          <strong id="cart-total">S/ 0.00</strong>
         </div>
       </div>
 
@@ -594,22 +578,15 @@
       </button>
 
       <div class="cart-footer-meta">
-        <span>Se abrirá WhatsApp con tu pedido listo para enviar</span>
+        <span>Se abrirá WhatsApp con tu pedido en Soles listo para enviar</span>
         <button type="button" class="link-danger" id="clear-cart-btn">Vaciar carrito</button>
       </div>
     </div>
   </aside>
 
-  <!-- ========================================================
-       MODAL DE VISTA RÁPIDA DE PRODUCTO
-       ======================================================== -->
+  <!-- MODAL DE VISTA RÁPIDA DE PRODUCTO -->
   <div class="modal-backdrop" id="product-modal-backdrop" hidden>
-    <div
-      class="modal-card product-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modal-product-title"
-    >
+    <div class="modal-card product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
       <button type="button" class="close-btn modal-close-floating" id="close-product-modal" aria-label="Cerrar vista rápida">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -636,11 +613,10 @@
         </div>
 
         <p class="modal-description" id="modal-product-desc"></p>
-
         <ul class="modal-highlights" id="modal-product-highlights"></ul>
 
         <div class="modal-variant-block">
-          <span class="variant-heading" id="modal-variant-label">Talla</span>
+          <span class="variant-heading" id="modal-variant-label">Opción</span>
           <div class="variant-options" id="modal-variant-options"></div>
         </div>
 
@@ -663,16 +639,9 @@
     </div>
   </div>
 
-  <!-- ========================================================
-       MODAL DE CONFIRMACIÓN DE PEDIDO WHATSAPP
-       ======================================================== -->
+  <!-- MODAL DE CONFIRMACIÓN DE PEDIDO WHATSAPP -->
   <div class="modal-backdrop" id="checkout-modal-backdrop" hidden>
-    <div
-      class="modal-card checkout-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="checkout-modal-title"
-    >
+    <div class="modal-card checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
       <button type="button" class="close-btn modal-close-floating" id="close-checkout-modal" aria-label="Cerrar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -683,19 +652,13 @@
       <div class="checkout-modal-icon" aria-hidden="true">✓</div>
       <h3 id="checkout-modal-title">¡Tu pedido está listo en WhatsApp!</h3>
       <p class="checkout-modal-sub">
-        Abrimos una nueva pestaña hacia WhatsApp con el resumen completo de tu compra. Si tu navegador bloqueó la ventana emergente, usa el botón de abajo.
+        Abrimos una nueva pestaña hacia WhatsApp con el resumen completo en Soles. Si tu navegador bloqueó la ventana emergente, usa el botón de abajo.
       </p>
 
       <pre class="order-preview-box" id="order-preview-text"></pre>
 
       <div class="checkout-modal-actions">
-        <a
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-whatsapp flex-1"
-          id="reopen-wa-link"
-        >
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp flex-1" id="reopen-wa-link">
           Abrir WhatsApp ahora
         </a>
         <button type="button" class="btn btn-secondary" id="copy-order-btn">
@@ -705,10 +668,8 @@
     </div>
   </div>
 
-  <!-- Contenedor de notificaciones Toast -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-  <!-- Scripts sin dependencias externas (funciona directo en navegador o servidor local) -->
   <script src="js/config.js"></script>
   <script src="js/products.js"></script>
   <script src="js/app.js"></script>

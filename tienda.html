@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda — Bambi Boutique Perú · Productos y Vitaminas para Perros</title>
+  <meta
+    name="description"
+    content="Catálogo completo de Bambi Boutique Perú: vitaminas masticables, aceite de salmón Omega-3, condroprotectores, arneses, camas ortopédicas y cuidado para perros en Soles (S/)."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="shop">
+  <!-- Barra superior de anuncios -->
+  <div class="announcement-bar" role="region" aria-label="Promociones">
+    <div class="container announcement-inner">
+      <span class="announcement-pill">Envío gratis</span>
+      <p id="announcement-text">
+        En pedidos desde <strong>S/ 180.00</strong> · Envíos a Lima y todo el Perú por WhatsApp
+      </p>
+    </div>
+  </div>
+
+  <!-- Navegación principal -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Bambi Boutique Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="12" fill="currentColor" fill-opacity="0.12" />
+            <path d="M12.5 11.5C10 12.2 9.5 15.8 11.8 18C12.8 18.9 14.3 18.6 15 17.5C15.9 16 15.4 10.7 12.5 11.5Z" fill="currentColor" />
+            <path d="M27.5 11.5C30 12.2 30.5 15.8 28.2 18C27.2 18.9 25.7 18.6 25 17.5C24.1 16 24.6 10.7 27.5 11.5Z" fill="currentColor" />
+            <path d="M20 15.5C15.6 15.5 12.5 19.1 12.5 23.3C12.5 27.2 15.7 29.8 20 29.8C24.3 29.8 27.5 27.2 27.5 23.3C27.5 19.1 24.4 15.5 20 15.5Z" stroke="currentColor" stroke-width="2.1" />
+            <circle cx="17.2" cy="22.1" r="1.25" fill="currentColor" />
+            <circle cx="22.8" cy="22.1" r="1.25" fill="currentColor" />
+            <path d="M18.6 25.2C19.3 26.1 20.7 26.1 21.4 25.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Bambi Boutique</span>
+          <span class="brand-sub">Boutique Canina · Perú</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="tienda.html" class="nav-link active" aria-current="page">
+          Tienda <span class="nav-count-pill" id="nav-products-count">16</span>
+        </a>
+        <a href="index.html#categorias" class="nav-link">Categorías</a>
+        <a href="index.html#historia" class="nav-link">Historia de Bambi</a>
+        <a href="index.html#resenas" class="nav-link">Reseñas</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="wishlist-filter-nav"
+          aria-label="Filtrar mis favoritos"
+          title="Mis favoritos"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="count-dot hidden" id="wishlist-count-badge">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="cart-trigger"
+          id="open-cart-btn"
+          aria-label="Abrir carrito de compras"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-trigger-label">Carrito</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-links">
+        <a href="index.html" class="mobile-link">Inicio</a>
+        <a href="tienda.html" class="mobile-link">Tienda (Todos los productos)</a>
+        <a href="index.html#categorias" class="mobile-link">Categorías</a>
+        <a href="index.html#historia" class="mobile-link">Historia de Bambi</a>
+        <a href="index.html#resenas" class="mobile-link">Reseñas</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Cabecera Editorial de la Página Tienda -->
+    <section class="shop-hero">
+      <div class="container shop-hero-inner">
+        <div>
+          <nav class="breadcrumb" aria-label="Ruta de navegación">
+            <a href="index.html">Inicio</a>
+            <span aria-hidden="true">/</span>
+            <span>Tienda</span>
+          </nav>
+          <h1 class="shop-hero-title" id="shop-heading">Catálogo Bambi Boutique</h1>
+          <p class="shop-hero-sub">
+            Vitaminas, suplementos Omega-3, cuidado para orejas largas, paseo, camas y snacks naturales. Todos los precios están en <strong>Soles (S/)</strong>.
+          </p>
+        </div>
+
+        <div class="shop-hero-badges">
+          <span class="shop-info-chip">✦ 16 productos disponibles</span>
+          <span class="shop-info-chip">🚚 Envío gratis desde S/ 180</span>
+          <span class="shop-info-chip">💬 Pago fácil por WhatsApp</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo completo interactivo -->
+    <section class="catalog-section shop-catalog-section" id="tienda">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <span class="section-kicker" id="active-category-kicker">Toda la tienda</span>
+            <h2 class="section-title" id="active-category-title">Explora todos los productos</h2>
+          </div>
+          <p class="catalog-count-label" id="results-counter">Mostrando 16 productos</p>
+        </div>
+
+        <!-- Barra de filtros, búsqueda y ordenamiento -->
+        <div class="catalog-toolbar">
+          <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Filtrar por categoría">
+            <!-- Pills generadas dinámicamente -->
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="search-field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                placeholder="Buscar vitaminas, arnés, cama..."
+                aria-label="Buscar productos"
+              />
+            </div>
+
+            <select id="sort-select" class="sort-select" aria-label="Ordenar productos">
+              <option value="featured">Destacados</option>
+              <option value="price-asc">Precio: menor a mayor</option>
+              <option value="price-desc">Precio: mayor a menor</option>
+              <option value="rating">Mejor valorados</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Grilla de productos (misma presentación limpia que te gustó) -->
+        <div class="product-grid" id="product-grid">
+          <!-- Renderizado dinámicamente -->
+        </div>
+
+        <!-- Estado vacío cuando no hay resultados -->
+        <div class="empty-catalog" id="empty-catalog" hidden>
+          <div class="empty-icon" aria-hidden="true">🐾</div>
+          <h3>No encontramos productos con ese filtro</h3>
+          <p>Prueba otra categoría o limpia tu búsqueda para explorar toda la tienda.</p>
+          <button type="button" class="btn btn-secondary" id="reset-filters-btn">
+            Ver todos los productos
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner de asesoría en la página tienda -->
+    <section class="whatsapp-cta-section">
+      <div class="container">
+        <div class="whatsapp-cta-box">
+          <div class="whatsapp-cta-text">
+            <span class="section-kicker light">Asesoría canina en vivo</span>
+            <h2>¿Buscas un pack ahorro o no sabes qué suplemento elegir?</h2>
+            <p>
+              Escríbenos por WhatsApp y armamos el combo ideal para tu perrito con envío rápido a Lima y provincias.
+            </p>
+          </div>
+          <button type="button" class="btn btn-whatsapp btn-lg" id="direct-whatsapp-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+              <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.019c0 1.765.461 3.488 1.337 5.004L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.019 0-2.677-1.042-5.194-2.934-7.087A9.956 9.956 0 0 0 12.031 2zm5.847 14.236c-.246.693-1.434 1.324-1.994 1.407-.511.076-1.174.108-1.894-.12-.437-.139-.998-.324-1.718-.635-3.021-1.304-4.994-4.35-5.146-4.552-.152-.202-1.228-1.635-1.228-3.118 0-1.483.776-2.212 1.052-2.514.276-.302.602-.377.803-.377.2 0 .401.002.577.01.185.009.433-.07.677.516.246.592.84 2.049.914 2.198.075.151.125.327.025.528-.1.201-.151.327-.301.503-.151.176-.317.393-.452.528-.151.15-.308.314-.132.616.176.302.782 1.29 1.68 2.09 1.154 1.028 2.126 1.347 2.428 1.498.301.151.477.126.652-.075.176-.202.753-.879.954-1.18.201-.302.402-.252.678-.151.276.101 1.756.828 2.057.979.302.151.502.226.577.352.075.126.075.729-.171 1.422z"/>
+            </svg>
+            Pedir asesoría por WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="12" fill="currentColor" fill-opacity="0.14" />
+              <path d="M12.5 11.5C10 12.2 9.5 15.8 11.8 18C12.8 18.9 14.3 18.6 15 17.5C15.9 16 15.4 10.7 12.5 11.5Z" fill="currentColor" />
+              <path d="M27.5 11.5C30 12.2 30.5 15.8 28.2 18C27.2 18.9 25.7 18.6 25 17.5C24.1 16 24.6 10.7 27.5 11.5Z" fill="currentColor" />
+              <path d="M20 15.5C15.6 15.5 12.5 19.1 12.5 23.3C12.5 27.2 15.7 29.8 20 29.8C24.3 29.8 27.5 27.2 27.5 23.3C27.5 19.1 24.4 15.5 20 15.5Z" stroke="currentColor" stroke-width="2.1" />
+              <circle cx="17.2" cy="22.1" r="1.25" fill="currentColor" />
+              <circle cx="22.8" cy="22.1" r="1.25" fill="currentColor" />
+              <path d="M18.6 25.2C19.3 26.1 20.7 26.1 21.4 25.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Bambi Boutique</span>
+            <span class="brand-sub">Hecho con amor canino · Perú</span>
+          </span>
+        </a>
+        <p class="footer-desc">
+          Productos, vitaminas y cuidado cuidadosamente elegidos para el bienestar y estilo de tu perrito.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explorar</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="tienda.html">Todos los productos</a></li>
+          <li><a href="tienda.html?cat=Salud+%26+Vitaminas">Salud &amp; Vitaminas</a></li>
+          <li><a href="index.html#historia">Historia de Bambi</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Atención Perú</h4>
+        <ul>
+          <li id="footer-hours">Lun a Sáb · 9:00 AM – 8:00 PM</li>
+          <li id="footer-city">Lima y envíos a todo el Perú</li>
+          <li id="footer-email">hola@bambiboutique.pe</li>
+          <li id="footer-ig">@bambiboutique.pe</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Club Bambi</h4>
+        <p class="footer-club-text">Déjanos tu correo para recibir novedades, tips para perros y promociones.</p>
+        <form class="club-form" id="club-form">
+          <input type="email" placeholder="tu@correo.com" required aria-label="Correo electrónico" />
+          <button type="submit" class="btn btn-primary btn-sm">Unirme</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="footer-year">2026</span> Bambi Boutique Perú. Todos los derechos reservados.</p>
+      <p>Precios en Soles (S/) · Hecho con 🐾 para perros felices.</p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <button
+    type="button"
+    class="floating-wa"
+    id="floating-wa-btn"
+    aria-label="Chatear por WhatsApp con Bambi Boutique"
+    title="¿Necesitas ayuda? Escríbenos por WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26" aria-hidden="true">
+      <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.019c0 1.765.461 3.488 1.337 5.004L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.019 0-2.677-1.042-5.194-2.934-7.087A9.956 9.956 0 0 0 12.031 2zm5.847 14.236c-.246.693-1.434 1.324-1.994 1.407-.511.076-1.174.108-1.894-.12-.437-.139-.998-.324-1.718-.635-3.021-1.304-4.994-4.35-5.146-4.552-.152-.202-1.228-1.635-1.228-3.118 0-1.483.776-2.212 1.052-2.514.276-.302.602-.377.803-.377.2 0 .401.002.577.01.185.009.433-.07.677.516.246.592.84 2.049.914 2.198.075.151.125.327.025.528-.1.201-.151.327-.301.503-.151.176-.317.393-.452.528-.151.15-.308.314-.132.616.176.302.782 1.29 1.68 2.09 1.154 1.028 2.126 1.347 2.428 1.498.301.151.477.126.652-.075.176-.202.753-.879.954-1.18.201-.302.402-.252.678-.151.276.101 1.756.828 2.057.979.302.151.502.226.577.352.075.126.075.729-.171 1.422z"/>
+    </svg>
+  </button>
+
+  <!-- DRAWER DEL CARRITO DE COMPRAS -->
+  <div class="drawer-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
+    <div class="cart-header">
+      <div>
+        <h2 id="cart-drawer-title">Tu Carrito</h2>
+        <p class="cart-header-sub" id="cart-items-subtitle">0 artículos seleccionados</p>
+      </div>
+      <button type="button" class="close-btn" id="close-cart-btn" aria-label="Cerrar carrito">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="shipping-meter" id="shipping-meter">
+      <p class="shipping-meter-text" id="shipping-meter-text">
+        Envío gratis en pedidos desde <strong>S/ 180.00</strong>
+      </p>
+      <div class="shipping-bar-track">
+        <div class="shipping-bar-fill" id="shipping-bar-fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="cart-body" id="cart-body">
+      <div class="cart-items" id="cart-items"></div>
+
+      <div class="cart-empty" id="cart-empty">
+        <div class="cart-empty-illustration" aria-hidden="true">🛍️</div>
+        <h3>Tu carrito está esperando a tu perrito</h3>
+        <p>Agrega vitaminas, accesorios, camas o snacks desde el catálogo para empezar tu pedido.</p>
+        <button type="button" class="btn btn-primary" id="cart-browse-btn">Seguir viendo productos</button>
+      </div>
+
+      <div class="cart-customer-form" id="cart-customer-form" hidden>
+        <div class="form-section-title">
+          <span>Datos para tu pedido</span>
+          <small>Opcional · Se envía en el mensaje</small>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field-group">
+            <span>Tu nombre</span>
+            <input type="text" id="cust-name" placeholder="Ej. Valeria" autocomplete="name" />
+          </label>
+          <label class="field-group">
+            <span>Nombre de tu perro 🐾</span>
+            <input type="text" id="cust-pet" placeholder="Ej. Bambi" />
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field-group">
+            <span>Entrega</span>
+            <select id="cust-delivery">
+              <option value="Delivery en Lima">Delivery en Lima</option>
+              <option value="Envío a provincia (Shalom / Olva)">Envío a provincia</option>
+              <option value="Recojo en tienda">Recojo en tienda</option>
+            </select>
+          </label>
+          <label class="field-group">
+            <span>Distrito / Ciudad</span>
+            <input type="text" id="cust-address" placeholder="Ej. Miraflores, Lima" />
+          </label>
+        </div>
+
+        <label class="field-group">
+          <span>Notas (grabado, pago Yape/Plin o dudas)</span>
+          <input type="text" id="cust-notes" placeholder="Ej. Pago por Yape · Grabar 'Bambi'" />
+        </label>
+      </div>
+    </div>
+
+    <div class="cart-footer" id="cart-footer" hidden>
+      <div class="cart-summary-rows">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <strong id="cart-subtotal">S/ 0.00</strong>
+        </div>
+        <div class="summary-row">
+          <span>Envío estimado</span>
+          <span id="cart-shipping">S/ 15.00</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total estimado</span>
+          <strong id="cart-total">S/ 0.00</strong>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-whatsapp btn-block btn-lg" id="whatsapp-checkout-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+          <path d="M12.031 2C6.506 2 2.012 6.494 2.012 12.019c0 1.765.461 3.488 1.337 5.004L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.018-4.494 10.018-10.019 0-2.677-1.042-5.194-2.934-7.087A9.956 9.956 0 0 0 12.031 2zm5.847 14.236c-.246.693-1.434 1.324-1.994 1.407-.511.076-1.174.108-1.894-.12-.437-.139-.998-.324-1.718-.635-3.021-1.304-4.994-4.35-5.146-4.552-.152-.202-1.228-1.635-1.228-3.118 0-1.483.776-2.212 1.052-2.514.276-.302.602-.377.803-.377.2 0 .401.002.577.01.185.009.433-.07.677.516.246.592.84 2.049.914 2.198.075.151.125.327.025.528-.1.201-.151.327-.301.503-.151.176-.317.393-.452.528-.151.15-.308.314-.132.616.176.302.782 1.29 1.68 2.09 1.154 1.028 2.126 1.347 2.428 1.498.301.151.477.126.652-.075.176-.202.753-.879.954-1.18.201-.302.402-.252.678-.151.276.101 1.756.828 2.057.979.302.151.502.226.577.352.075.126.075.729-.171 1.422z"/>
+        </svg>
+        Finalizar pedido por WhatsApp
+      </button>
+
+      <div class="cart-footer-meta">
+        <span>Se abrirá WhatsApp con tu pedido en Soles listo para enviar</span>
+        <button type="button" class="link-danger" id="clear-cart-btn">Vaciar carrito</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MODAL DE VISTA RÁPIDA DE PRODUCTO -->
+  <div class="modal-backdrop" id="product-modal-backdrop" hidden>
+    <div class="modal-card product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-title">
+      <button type="button" class="close-btn modal-close-floating" id="close-product-modal" aria-label="Cerrar vista rápida">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-product-media">
+        <img id="modal-product-img" src="" alt="" />
+        <span class="product-badge hidden" id="modal-product-badge"></span>
+      </div>
+
+      <div class="modal-product-details">
+        <div class="modal-meta-top">
+          <span class="modal-category" id="modal-product-category"></span>
+          <span class="modal-rating" id="modal-product-rating"></span>
+        </div>
+
+        <h2 id="modal-product-title"></h2>
+
+        <div class="modal-price-row">
+          <span class="modal-price" id="modal-product-price"></span>
+          <span class="modal-original-price hidden" id="modal-product-original-price"></span>
+        </div>
+
+        <p class="modal-description" id="modal-product-desc"></p>
+        <ul class="modal-highlights" id="modal-product-highlights"></ul>
+
+        <div class="modal-variant-block">
+          <span class="variant-heading" id="modal-variant-label">Opción</span>
+          <div class="variant-options" id="modal-variant-options"></div>
+        </div>
+
+        <div class="modal-actions-row">
+          <div class="qty-stepper" aria-label="Cantidad">
+            <button type="button" id="modal-qty-dec" aria-label="Disminuir cantidad">−</button>
+            <span id="modal-qty-value">1</span>
+            <button type="button" id="modal-qty-inc" aria-label="Aumentar cantidad">+</button>
+          </div>
+
+          <button type="button" class="btn btn-primary flex-1" id="modal-add-cart-btn">
+            Agregar al carrito
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-whatsapp-outline btn-block" id="modal-buy-wa-btn">
+          Pedir solo este producto por WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMACIÓN DE PEDIDO WHATSAPP -->
+  <div class="modal-backdrop" id="checkout-modal-backdrop" hidden>
+    <div class="modal-card checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+      <button type="button" class="close-btn modal-close-floating" id="close-checkout-modal" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="checkout-modal-icon" aria-hidden="true">✓</div>
+      <h3 id="checkout-modal-title">¡Tu pedido está listo en WhatsApp!</h3>
+      <p class="checkout-modal-sub">
+        Abrimos una nueva pestaña hacia WhatsApp con el resumen completo en Soles. Si tu navegador bloqueó la ventana emergente, usa el botón de abajo.
+      </p>
+
+      <pre class="order-preview-box" id="order-preview-text"></pre>
+
+      <div class="checkout-modal-actions">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp flex-1" id="reopen-wa-link">
+          Abrir WhatsApp ahora
+        </a>
+        <button type="button" class="btn btn-secondary" id="copy-order-btn">
+          Copiar mensaje
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

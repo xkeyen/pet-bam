@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#FAF6EF"/>
+      <stop offset="100%" stop-color="#ECE2D4"/>
+    </radialGradient>
+    <linearGradient id="amberGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5B2D0E"/>
+      <stop offset="20%" stop-color="#A85A21"/>
+      <stop offset="45%" stop-color="#8B4513"/>
+      <stop offset="78%" stop-color="#69320D"/>
+      <stop offset="100%" stop-color="#451F07"/>
+    </linearGradient>
+    <linearGradient id="oilDish" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7C259"/>
+      <stop offset="55%" stop-color="#E28B2A"/>
+      <stop offset="100%" stop-color="#B85D14"/>
+    </linearGradient>
+    <filter id="blurSh" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+
+  <!-- Floor shadows -->
+  <ellipse cx="360" cy="656" rx="145" ry="26" fill="#7D6852" opacity="0.25" filter="url(#blurSh)"/>
+  <ellipse cx="565" cy="648" rx="95" ry="20" fill="#7D6852" opacity="0.22" filter="url(#blurSh)"/>
+
+  <!-- Amber Glass Pump Bottle -->
+  <g transform="translate(245, 118)">
+    <!-- Pump dispenser head -->
+    <path d="M98 18 L156 18 L188 30 L184 44 L145 36 L98 36 Z" fill="#231F1D"/>
+    <rect x="104" y="34" width="28" height="36" fill="#3B3532"/>
+    <rect x="86" y="64" width="64" height="34" rx="8" fill="#231F1D"/>
+    <rect x="82" y="96" width="72" height="22" rx="6" fill="#322C29"/>
+
+    <!-- Bottle shoulder -->
+    <path d="M84 118 C84 148 20 162 20 218 L20 495 C20 520 40 536 66 536 L170 536 C196 536 216 520 216 495 L216 218 C216 162 152 148 152 118 Z" fill="url(#amberGlass)"/>
+
+    <!-- Glass reflections -->
+    <path d="M46 215 L46 485" stroke="#FFDFB0" stroke-width="14" stroke-linecap="round" opacity="0.26"/>
+    <path d="M192 225 L192 480" stroke="#FFB86C" stroke-width="6" stroke-linecap="round" opacity="0.18"/>
+
+    <!-- Minimalist Cream Label -->
+    <rect x="30" y="232" width="176" height="232" rx="10" fill="#FAF6EE" stroke="#E2D5C3" stroke-width="1.5"/>
+    <text x="118" y="264" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700" letter-spacing="2.5" fill="#B25A3F">BAMBI BOUTIQUE</text>
+    <line x1="60" y1="278" x2="176" y2="278" stroke="#E2D5C3" stroke-width="1.2"/>
+
+    <text x="118" y="318" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#231F1D">Aceite de</text>
+    <text x="118" y="348" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#C86D51">Salmón</text>
+
+    <rect x="52" y="366" width="132" height="24" rx="12" fill="#4D705E" opacity="0.14"/>
+    <text x="118" y="382" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#4D705E">OMEGA 3 &amp; 6</text>
+
+    <text x="118" y="416" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#6E645E">Pelo sedoso · Piel sana</text>
+    <text x="118" y="444" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#8A7F76">PRENSADO EN FRÍO</text>
+  </g>
+
+  <!-- Clear Glass Dish with Golden Salmon Oil -->
+  <g transform="translate(490, 560)">
+    <ellipse cx="75" cy="64" rx="72" ry="30" fill="#FFFFFF" fill-opacity="0.72" stroke="#DCD0C0" stroke-width="2"/>
+    <ellipse cx="75" cy="62" rx="56" ry="22" fill="url(#oilDish)"/>
+    <ellipse cx="56" cy="56" rx="18" ry="6" fill="#FFF3D1" opacity="0.65"/>
+    <!-- Floating oil drop -->
+    <path d="M75 0 C75 0 92 22 92 34 C92 44 84 52 75 52 C66 52 58 44 58 34 C58 22 75 0 75 0 Z" fill="url(#oilDish)"/>
+    <ellipse cx="69" cy="31" rx="4" ry="8" fill="#FFF7DF" opacity="0.65" transform="rotate(-15 69 31)"/>
+  </g>
+</svg>

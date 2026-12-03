@@ -1,25 +1,28 @@
 /**
  * ============================================================
- * BAMBI BOUTIQUE — LÓGICA INTERACTIVA DE TIENDA Y WHATSAPP
+ * BAMBI BOUTIQUE PERÚ — LÓGICA MULTIPÁGINA (INICIO + TIENDA)
  * ============================================================
  * Vanilla JS puro (ES6+), sin frameworks ni dependencias.
- * Incluye: catálogo filtrable, búsqueda, vista rápida, variantes,
- * favoritos persistentes, carrito persistente y checkout por WhatsApp.
+ * Comparte carrito, favoritos y datos del cliente entre index.html
+ * y tienda.html vía localStorage, con precios en Soles (S/) y
+ * checkout directo por WhatsApp.
  */
 (function () {
   "use strict";
 
   const CONFIG = window.BAMBI_CONFIG || {};
   const PRODUCTS = window.BAMBI_PRODUCTS || [];
+  const PAGE = document.body.dataset.page || "home";
 
   const STORAGE_KEYS = {
-    CART: "bambi_boutique_cart_v1",
-    WISHLIST: "bambi_boutique_wishlist_v1",
-    CUSTOMER: "bambi_boutique_customer_v1"
+    CART: "bambi_boutique_cart_v2",
+    WISHLIST: "bambi_boutique_wishlist_v2",
+    CUSTOMER: "bambi_boutique_customer_v2"
   };
 
   // Iconos SVG minimalistas por categoría
   const CATEGORY_ICONS = {
+    "Salud & Vitaminas": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.5 7.7 4.2 4.5 7.5 4.5c2 0 3.5 1 4.5 2.5 1-1.5 2.5-2.5 4.5-2.5 3.3 0 6 3.2 4.5 7-2 5-9 9.5-9 9.5z"/><line x1="12" y1="10" x2="12" y2="16"/><line x1="9" y1="13" x2="15" y2="13"/></svg>`,
     Paseo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/><path d="M12 11v4"/></svg>`,
     Descanso: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
     Alimentación: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18l-2 5H5l-2-5z"/><path d="M7 15a5 5 0 0 1 10 0"/></svg>`,
@@ -28,7 +31,7 @@
     Accesorios: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
   };
 
-  // Estado reactivo de la aplicación
+  // Estado compartido
   const state = {
     category: "Todos",
     search: "",
@@ -36,7 +39,7 @@
     onlyWishlist: false,
     cart: loadStorage(STORAGE_KEYS.CART, []),
     wishlist: loadStorage(STORAGE_KEYS.WISHLIST, []),
-    selectedVariants: {}, // { [productId]: variantString }
+    selectedVariants: {},
     modalProductId: null,
     modalVariant: null,
     modalQty: 1,
@@ -44,27 +47,31 @@
     lastWhatsAppMessage: ""
   };
 
-  // Inicializar variante por defecto para cada producto
   PRODUCTS.forEach((p) => {
     state.selectedVariants[p.id] = p.variants[0];
   });
 
-  // Referencias al DOM
+  // Referencias al DOM (algunas existen solo en home o solo en shop)
   const el = {
     announcementText: document.getElementById("announcement-text"),
+    navProductsCount: document.getElementById("nav-products-count"),
     categoryCards: document.getElementById("category-cards"),
+    featuredGrid: document.getElementById("featured-grid"),
+
+    // Shop page elements
     filterPills: document.getElementById("filter-pills"),
     productGrid: document.getElementById("product-grid"),
     emptyCatalog: document.getElementById("empty-catalog"),
     resultsCounter: document.getElementById("results-counter"),
+    activeCategoryKicker: document.getElementById("active-category-kicker"),
+    activeCategoryTitle: document.getElementById("active-category-title"),
     searchInput: document.getElementById("search-input"),
     sortSelect: document.getElementById("sort-select"),
     resetFiltersBtn: document.getElementById("reset-filters-btn"),
-    viewAllCatLink: document.getElementById("view-all-cat-link"),
+
+    // Header actions
     wishlistNavBtn: document.getElementById("wishlist-filter-nav"),
     wishlistCountBadge: document.getElementById("wishlist-count-badge"),
-
-    // Mobile menu
     mobileMenuBtn: document.getElementById("mobile-menu-btn"),
     mobileNav: document.getElementById("mobile-nav"),
 
@@ -150,12 +157,12 @@
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {
-      // Ignora si el navegador bloquea storage en modo privado estricto
+      // Modo privado estricto
     }
   }
 
   function formatPrice(amount) {
-    const symbol = CONFIG.currencySymbol ?? "$";
+    const symbol = CONFIG.currencySymbol ?? "S/ ";
     const decimals = CONFIG.decimals ?? 2;
     return `${symbol}${Number(amount).toFixed(decimals)}`;
   }
@@ -167,6 +174,7 @@
   }
 
   function showToast(message) {
+    if (!el.toastContainer) return;
     const toast = document.createElement("div");
     toast.className = "toast";
     toast.innerHTML = `<span class="toast-dot" aria-hidden="true"></span><span>${escapeHtml(message)}</span>`;
@@ -197,46 +205,182 @@
 
   function hydrateBrandCopy() {
     if (el.announcementText) {
-      el.announcementText.innerHTML = `En pedidos superiores a <strong>${formatPrice(
+      el.announcementText.innerHTML = `En pedidos desde <strong>${formatPrice(
         CONFIG.freeShippingThreshold
-      )}</strong> · Compra fácil y atención directa por WhatsApp`;
+      )}</strong> · Envíos a Lima y todo el Perú por WhatsApp`;
     }
+    if (el.navProductsCount) el.navProductsCount.textContent = String(PRODUCTS.length);
     if (el.footerHours && CONFIG.storeHours) el.footerHours.textContent = CONFIG.storeHours;
     if (el.footerCity && CONFIG.cityLabel) el.footerCity.textContent = CONFIG.cityLabel;
     if (el.footerEmail && CONFIG.contactEmail) el.footerEmail.textContent = CONFIG.contactEmail;
     if (el.footerIg && CONFIG.instagramHandle) el.footerIg.textContent = CONFIG.instagramHandle;
     if (el.footerYear) el.footerYear.textContent = String(new Date().getFullYear());
 
-    // Restaurar datos del cliente guardados previamente
     const savedCustomer = loadStorage(STORAGE_KEYS.CUSTOMER, {});
-    if (savedCustomer.name) el.custName.value = savedCustomer.name;
-    if (savedCustomer.pet) el.custPet.value = savedCustomer.pet;
-    if (savedCustomer.delivery) el.custDelivery.value = savedCustomer.delivery;
-    if (savedCustomer.address) el.custAddress.value = savedCustomer.address;
-    if (savedCustomer.notes) el.custNotes.value = savedCustomer.notes;
+    if (el.custName && savedCustomer.name) el.custName.value = savedCustomer.name;
+    if (el.custPet && savedCustomer.pet) el.custPet.value = savedCustomer.pet;
+    if (el.custDelivery && savedCustomer.delivery) el.custDelivery.value = savedCustomer.delivery;
+    if (el.custAddress && savedCustomer.address) el.custAddress.value = savedCustomer.address;
+    if (el.custNotes && savedCustomer.notes) el.custNotes.value = savedCustomer.notes;
   }
 
   /* ========================================================================
-     RENDER DE CATEGORÍAS Y FILTROS
+     TARJETA DE PRODUCTO REUTILIZABLE (MISMA PRESENTACIÓN EN INICIO Y TIENDA)
+     ======================================================================== */
+  function buildProductCardHtml(product) {
+    const isLiked = state.wishlist.includes(product.id);
+    const currentVariant = state.selectedVariants[product.id] || product.variants[0];
+
+    return `
+      <article class="product-card" data-product-id="${escapeHtml(product.id)}">
+        <div class="product-media" data-open-modal="${escapeHtml(product.id)}">
+          ${
+            product.badge
+              ? `<span class="product-badge ${escapeHtml(product.badgeType || "accent")}">${escapeHtml(
+                  product.badge
+                )}</span>`
+              : ""
+          }
+          <button
+            type="button"
+            class="wishlist-btn ${isLiked ? "is-liked" : ""}"
+            data-toggle-wishlist="${escapeHtml(product.id)}"
+            aria-label="${isLiked ? "Quitar de favoritos" : "Guardar en favoritos"}"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
+
+          <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" />
+
+          <button type="button" class="quick-view-pill" data-open-modal="${escapeHtml(product.id)}">
+            Vista rápida
+          </button>
+        </div>
+
+        <div class="product-body">
+          <div class="product-meta-row">
+            <span class="product-category-tag">${escapeHtml(product.category)}</span>
+            <span class="product-rating" title="${product.rating} de 5 (${product.reviews} reseñas)">
+              <span class="star" aria-hidden="true">★</span>
+              ${product.rating.toFixed(1)}
+            </span>
+          </div>
+
+          <h3 class="product-title" data-open-modal="${escapeHtml(product.id)}">
+            ${escapeHtml(product.name)}
+          </h3>
+          <p class="product-desc">${escapeHtml(product.shortDesc)}</p>
+
+          <div class="product-variants-mini" aria-label="Seleccionar ${escapeHtml(product.variantsLabel)}">
+            ${product.variants
+              .slice(0, 4)
+              .map(
+                (variant) => `
+              <button
+                type="button"
+                class="variant-chip-mini ${variant === currentVariant ? "selected" : ""}"
+                data-select-variant="${escapeHtml(variant)}"
+                data-product-id="${escapeHtml(product.id)}"
+              >
+                ${escapeHtml(variant.replace(/^Talla\s+/i, ""))}
+              </button>
+            `
+              )
+              .join("")}
+          </div>
+
+          <div class="product-footer">
+            <div class="price-stack">
+              <span class="price-current">${formatPrice(product.price)}</span>
+              ${
+                product.originalPrice
+                  ? `<span class="price-old">${formatPrice(product.originalPrice)}</span>`
+                  : ""
+              }
+            </div>
+
+            <button
+              type="button"
+              class="add-card-btn"
+              data-quick-add="${escapeHtml(product.id)}"
+            >
+              + Agregar
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  /* ========================================================================
+     RENDER DE PÁGINA INICIO (index.html)
      ======================================================================== */
   function renderCategoryShowcase() {
+    if (!el.categoryCards) return;
     const categories = getCategories();
     el.categoryCards.innerHTML = categories
       .map(
         (cat) => `
-      <button type="button" class="category-card" data-jump-category="${escapeHtml(cat.name)}">
+      <a href="tienda.html?cat=${encodeURIComponent(cat.name)}" class="category-card">
         <span class="category-card-icon" aria-hidden="true">
           ${CATEGORY_ICONS[cat.name] || CATEGORY_ICONS.Accesorios}
         </span>
         <span class="category-card-name">${escapeHtml(cat.name)}</span>
         <span class="category-card-count">${cat.count} ${cat.count === 1 ? "producto" : "productos"}</span>
-      </button>
+      </a>
     `
       )
       .join("");
   }
 
+  function renderFeaturedProducts() {
+    if (!el.featuredGrid) return;
+    const featured = PRODUCTS.filter((p) => p.featured).slice(0, 4);
+    el.featuredGrid.innerHTML = featured.map(buildProductCardHtml).join("");
+  }
+
+  /* ========================================================================
+     RENDER DE PÁGINA TIENDA (tienda.html)
+     ======================================================================== */
+  function readShopUrlParams() {
+    if (PAGE !== "shop") return;
+    const params = new URLSearchParams(window.location.search);
+    const catParam = params.get("cat");
+    const favParam = params.get("favoritos");
+
+    if (favParam === "1" || favParam === "true") {
+      state.onlyWishlist = true;
+      state.category = "Todos";
+    } else if (catParam) {
+      const validCats = getCategories().map((c) => c.name);
+      if (validCats.includes(catParam)) {
+        state.category = catParam;
+        state.onlyWishlist = false;
+      }
+    }
+  }
+
+  function syncShopUrl() {
+    if (PAGE !== "shop") return;
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("cat");
+      url.searchParams.delete("favoritos");
+      if (state.onlyWishlist) {
+        url.searchParams.set("favoritos", "1");
+      } else if (state.category !== "Todos") {
+        url.searchParams.set("cat", state.category);
+      }
+      window.history.replaceState({}, "", url.toString());
+    } catch {
+      // Ignora si se abre desde file:// donde algunos navegadores restringen replaceState
+    }
+  }
+
   function renderFilterPills() {
+    if (!el.filterPills) return;
     const categories = ["Todos", ...getCategories().map((c) => c.name)];
     el.filterPills.innerHTML = categories
       .map((cat) => {
@@ -255,7 +399,6 @@
       })
       .join("");
 
-    // Si está activo "Solo favoritos", agregar una pill visual
     if (state.onlyWishlist) {
       el.filterPills.innerHTML += `
         <button type="button" class="filter-pill active" data-clear-wishlist-filter="true">
@@ -265,13 +408,10 @@
     }
   }
 
-  /* ========================================================================
-     RENDER DEL CATÁLOGO
-     ======================================================================== */
   function getFilteredProducts() {
     const query = state.search.trim().toLowerCase();
 
-    let list = PRODUCTS.filter((product) => {
+    const list = PRODUCTS.filter((product) => {
       if (state.onlyWishlist && !state.wishlist.includes(product.id)) {
         return false;
       }
@@ -303,108 +443,46 @@
     return list;
   }
 
-  function renderProducts() {
+  function renderShopProducts() {
+    if (!el.productGrid) return;
     const products = getFilteredProducts();
-    el.resultsCounter.textContent = `Mostrando ${products.length} ${
-      products.length === 1 ? "producto" : "productos"
-    }`;
+
+    if (el.resultsCounter) {
+      el.resultsCounter.textContent = `Mostrando ${products.length} ${
+        products.length === 1 ? "producto" : "productos"
+      }`;
+    }
+
+    if (el.activeCategoryKicker && el.activeCategoryTitle) {
+      if (state.onlyWishlist) {
+        el.activeCategoryKicker.textContent = "Tus elegidos";
+        el.activeCategoryTitle.textContent = "Productos favoritos";
+      } else if (state.category === "Todos") {
+        el.activeCategoryKicker.textContent = "Toda la tienda";
+        el.activeCategoryTitle.textContent = "Explora todos los productos";
+      } else {
+        el.activeCategoryKicker.textContent = "Categoría seleccionada";
+        el.activeCategoryTitle.textContent = state.category;
+      }
+    }
 
     if (products.length === 0) {
       el.productGrid.innerHTML = "";
-      el.emptyCatalog.hidden = false;
+      if (el.emptyCatalog) el.emptyCatalog.hidden = false;
       return;
     }
 
-    el.emptyCatalog.hidden = true;
+    if (el.emptyCatalog) el.emptyCatalog.hidden = true;
+    el.productGrid.innerHTML = products.map(buildProductCardHtml).join("");
+  }
 
-    el.productGrid.innerHTML = products
-      .map((product) => {
-        const isLiked = state.wishlist.includes(product.id);
-        const currentVariant = state.selectedVariants[product.id] || product.variants[0];
-
-        return `
-          <article class="product-card" data-product-id="${escapeHtml(product.id)}">
-            <div class="product-media" data-open-modal="${escapeHtml(product.id)}">
-              ${
-                product.badge
-                  ? `<span class="product-badge ${escapeHtml(product.badgeType || "accent")}">${escapeHtml(
-                      product.badge
-                    )}</span>`
-                  : ""
-              }
-              <button
-                type="button"
-                class="wishlist-btn ${isLiked ? "is-liked" : ""}"
-                data-toggle-wishlist="${escapeHtml(product.id)}"
-                aria-label="${isLiked ? "Quitar de favoritos" : "Guardar en favoritos"}"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                </svg>
-              </button>
-
-              <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" />
-
-              <button type="button" class="quick-view-pill" data-open-modal="${escapeHtml(product.id)}">
-                Vista rápida
-              </button>
-            </div>
-
-            <div class="product-body">
-              <div class="product-meta-row">
-                <span class="product-category-tag">${escapeHtml(product.category)}</span>
-                <span class="product-rating" title="${product.rating} de 5 (${product.reviews} reseñas)">
-                  <span class="star" aria-hidden="true">★</span>
-                  ${product.rating.toFixed(1)}
-                </span>
-              </div>
-
-              <h3 class="product-title" data-open-modal="${escapeHtml(product.id)}">
-                ${escapeHtml(product.name)}
-              </h3>
-              <p class="product-desc">${escapeHtml(product.shortDesc)}</p>
-
-              <div class="product-variants-mini" aria-label="Seleccionar ${escapeHtml(product.variantsLabel)}">
-                ${product.variants
-                  .slice(0, 4)
-                  .map(
-                    (variant) => `
-                  <button
-                    type="button"
-                    class="variant-chip-mini ${variant === currentVariant ? "selected" : ""}"
-                    data-select-variant="${escapeHtml(variant)}"
-                    data-product-id="${escapeHtml(product.id)}"
-                  >
-                    ${escapeHtml(variant.replace(/^Talla\s+/i, ""))}
-                  </button>
-                `
-                  )
-                  .join("")}
-              </div>
-
-              <div class="product-footer">
-                <div class="price-stack">
-                  <span class="price-current">${formatPrice(product.price)}</span>
-                  ${
-                    product.originalPrice
-                      ? `<span class="price-old">${formatPrice(product.originalPrice)}</span>`
-                      : ""
-                  }
-                </div>
-
-                <button
-                  type="button"
-                  class="add-card-btn"
-                  data-quick-add="${escapeHtml(product.id)}"
-                >
-                  + Agregar
-                </button>
-              </div>
-            </div>
-          </article>
-        `;
-      })
-      .join("");
+  function renderCurrentPageGrids() {
+    if (PAGE === "shop") {
+      renderFilterPills();
+      renderShopProducts();
+    } else {
+      renderFeaturedProducts();
+    }
   }
 
   /* ========================================================================
@@ -412,9 +490,13 @@
      ======================================================================== */
   function updateWishlistUI() {
     const count = state.wishlist.length;
-    el.wishlistCountBadge.textContent = String(count);
-    el.wishlistCountBadge.classList.toggle("hidden", count === 0);
-    el.wishlistNavBtn.classList.toggle("active", state.onlyWishlist);
+    if (el.wishlistCountBadge) {
+      el.wishlistCountBadge.textContent = String(count);
+      el.wishlistCountBadge.classList.toggle("hidden", count === 0);
+    }
+    if (el.wishlistNavBtn) {
+      el.wishlistNavBtn.classList.toggle("active", PAGE === "shop" && state.onlyWishlist);
+    }
   }
 
   function toggleWishlist(productId) {
@@ -428,8 +510,7 @@
     }
     saveStorage(STORAGE_KEYS.WISHLIST, state.wishlist);
     updateWishlistUI();
-    renderFilterPills();
-    renderProducts();
+    renderCurrentPageGrids();
   }
 
   /* ========================================================================
@@ -438,8 +519,9 @@
   function getCartTotals() {
     const itemCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
     const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    const freeThreshold = Number(CONFIG.freeShippingThreshold || 60);
-    const shipping = subtotal === 0 || subtotal >= freeThreshold ? 0 : Number(CONFIG.standardShippingCost || 0);
+    const freeThreshold = Number(CONFIG.freeShippingThreshold || 180);
+    const shipping =
+      subtotal === 0 || subtotal >= freeThreshold ? 0 : Number(CONFIG.standardShippingCost || 15);
     const total = subtotal + shipping;
     const remainingForFree = Math.max(0, freeThreshold - subtotal);
     const progressPct = Math.min(100, (subtotal / freeThreshold) * 100);
@@ -502,6 +584,7 @@
   }
 
   function bumpCartBadge() {
+    if (!el.cartCount) return;
     el.cartCount.classList.remove("bump");
     void el.cartCount.offsetWidth;
     el.cartCount.classList.add("bump");
@@ -516,7 +599,6 @@
       itemCount === 1 ? "artículo seleccionado" : "artículos seleccionados"
     }`;
 
-    // Barra de envío gratis
     el.shippingBarFill.style.width = `${progressPct}%`;
     if (itemCount === 0) {
       el.shippingMeterText.classList.remove("unlocked");
@@ -671,7 +753,7 @@
   }
 
   /* ========================================================================
-     GENERACIÓN DE PEDIDO Y REDIRECCIÓN A WHATSAPP
+     PEDIDO Y REDIRECCIÓN A WHATSAPP (PERÚ · SOLES)
      ======================================================================== */
   function persistCustomerFields() {
     saveStorage(STORAGE_KEYS.CUSTOMER, {
@@ -691,8 +773,8 @@
     const notes = el.custNotes.value.trim();
 
     const subtotal = itemsList.reduce((sum, item) => sum + item.price * item.qty, 0);
-    const freeThreshold = Number(CONFIG.freeShippingThreshold || 60);
-    const shipping = subtotal >= freeThreshold ? 0 : Number(CONFIG.standardShippingCost || 0);
+    const freeThreshold = Number(CONFIG.freeShippingThreshold || 180);
+    const shipping = subtotal >= freeThreshold ? 0 : Number(CONFIG.standardShippingCost || 15);
     const total = subtotal + shipping;
 
     const lines = [
@@ -713,7 +795,7 @@
 
     lines.push(
       "",
-      `🧾 *Resumen del pedido*`,
+      `🧾 *Resumen del pedido (Soles)*`,
       `• Subtotal: ${formatPrice(subtotal)}`,
       `• Envío: ${shipping === 0 ? "GRATIS 🎉" : formatPrice(shipping)}`,
       `• *Total estimado: ${formatPrice(total)}*`
@@ -725,11 +807,11 @@
       if (customerName) lines.push(`• Cliente: ${customerName}`);
       if (petName) lines.push(`• Perrito: ${petName} 🐶`);
       if (delivery) lines.push(`• Modalidad: ${delivery}`);
-      if (address) lines.push(`• Ciudad / Dirección: ${address}`);
+      if (address) lines.push(`• Distrito / Ciudad: ${address}`);
       if (notes) lines.push(`• Notas: ${notes}`);
     }
 
-    lines.push("", "¿Me confirman disponibilidad y método de pago? ¡Gracias!");
+    lines.push("", "¿Me confirman disponibilidad y datos para pagar (Yape / Plin / transferencia)? ¡Gracias!");
 
     return lines.join("\n");
   }
@@ -744,7 +826,6 @@
     state.lastWhatsAppMessage = message;
     state.lastWhatsAppUrl = waUrl;
 
-    // Mostrar modal de confirmación con vista previa del mensaje
     el.orderPreviewText.textContent = message;
     el.reopenWaLink.href = waUrl;
     closeCart();
@@ -752,12 +833,11 @@
     el.checkoutModalBackdrop.hidden = false;
     document.body.classList.add("no-scroll");
 
-    // Redirigir a WhatsApp en nueva pestaña
     window.open(waUrl, "_blank", "noopener,noreferrer");
   }
 
   function openGeneralWhatsAppChat() {
-    const msg = `🐾 ¡Hola ${CONFIG.storeName}! Estoy visitando la tienda online y me gustaría recibir asesoría para elegir un producto para mi perrito.`;
+    const msg = `🐾 ¡Hola ${CONFIG.storeName}! Estoy visitando la tienda online y me gustaría recibir asesoría para elegir un producto o vitamina para mi perrito.`;
     window.open(getWhatsAppBaseUrl(msg), "_blank", "noopener,noreferrer");
   }
 
@@ -769,95 +849,9 @@
   /* ========================================================================
      EVENT LISTENERS
      ======================================================================== */
-  function bindEvents() {
-    // Menú móvil
-    el.mobileMenuBtn.addEventListener("click", () => {
-      const isHidden = el.mobileNav.hidden;
-      el.mobileNav.hidden = !isHidden;
-      el.mobileMenuBtn.setAttribute("aria-expanded", String(isHidden));
-    });
-
-    el.mobileNav.addEventListener("click", (e) => {
-      if (e.target.matches("a")) {
-        el.mobileNav.hidden = true;
-        el.mobileMenuBtn.setAttribute("aria-expanded", "false");
-      }
-    });
-
-    // Tarjetas de categorías -> saltar y filtrar tienda
-    el.categoryCards.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-jump-category]");
-      if (!btn) return;
-      state.onlyWishlist = false;
-      state.category = btn.dataset.jumpCategory;
-      updateWishlistUI();
-      renderFilterPills();
-      renderProducts();
-      document.getElementById("tienda").scrollIntoView({ behavior: "smooth" });
-    });
-
-    el.viewAllCatLink.addEventListener("click", () => {
-      state.onlyWishlist = false;
-      state.category = "Todos";
-      updateWishlistUI();
-      renderFilterPills();
-      renderProducts();
-    });
-
-    // Pills de filtro
-    el.filterPills.addEventListener("click", (e) => {
-      const clearWish = e.target.closest("[data-clear-wishlist-filter]");
-      if (clearWish) {
-        state.onlyWishlist = false;
-        updateWishlistUI();
-        renderFilterPills();
-        renderProducts();
-        return;
-      }
-
-      const pill = e.target.closest("[data-filter-category]");
-      if (!pill) return;
-      state.onlyWishlist = false;
-      state.category = pill.dataset.filterCategory;
-      updateWishlistUI();
-      renderFilterPills();
-      renderProducts();
-    });
-
-    // Búsqueda y ordenamiento
-    el.searchInput.addEventListener("input", (e) => {
-      state.search = e.target.value;
-      renderProducts();
-    });
-
-    el.sortSelect.addEventListener("change", (e) => {
-      state.sort = e.target.value;
-      renderProducts();
-    });
-
-    el.resetFiltersBtn.addEventListener("click", () => {
-      state.category = "Todos";
-      state.search = "";
-      state.sort = "featured";
-      state.onlyWishlist = false;
-      el.searchInput.value = "";
-      el.sortSelect.value = "featured";
-      updateWishlistUI();
-      renderFilterPills();
-      renderProducts();
-    });
-
-    // Botón de favoritos en header
-    el.wishlistNavBtn.addEventListener("click", () => {
-      state.onlyWishlist = !state.onlyWishlist;
-      updateWishlistUI();
-      renderFilterPills();
-      renderProducts();
-      document.getElementById("tienda").scrollIntoView({ behavior: "smooth" });
-    });
-
-    // Interacciones en la grilla de productos (delegación)
-    el.productGrid.addEventListener("click", (e) => {
+  function attachProductGridEvents(gridContainer) {
+    if (!gridContainer) return;
+    gridContainer.addEventListener("click", (e) => {
       const wishBtn = e.target.closest("[data-toggle-wishlist]");
       if (wishBtn) {
         e.stopPropagation();
@@ -870,7 +864,7 @@
         e.stopPropagation();
         const pid = variantBtn.dataset.productId;
         state.selectedVariants[pid] = variantBtn.dataset.selectVariant;
-        renderProducts();
+        renderCurrentPageGrids();
         return;
       }
 
@@ -893,15 +887,85 @@
         openProductModal(openModalTarget.dataset.openModal);
       }
     });
+  }
+
+  function bindEvents() {
+    // Menú móvil
+    el.mobileMenuBtn.addEventListener("click", () => {
+      const isHidden = el.mobileNav.hidden;
+      el.mobileNav.hidden = !isHidden;
+      el.mobileMenuBtn.setAttribute("aria-expanded", String(isHidden));
+    });
+
+    el.mobileNav.addEventListener("click", (e) => {
+      if (e.target.matches("a")) {
+        el.mobileNav.hidden = true;
+        el.mobileMenuBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // Interacciones en grillas de productos (destacados en inicio o catálogo completo en tienda)
+    attachProductGridEvents(el.featuredGrid);
+    attachProductGridEvents(el.productGrid);
+
+    // Eventos exclusivos de la página Tienda (tienda.html)
+    if (PAGE === "shop") {
+      el.filterPills.addEventListener("click", (e) => {
+        const clearWish = e.target.closest("[data-clear-wishlist-filter]");
+        if (clearWish) {
+          state.onlyWishlist = false;
+          updateWishlistUI();
+          syncShopUrl();
+          renderCurrentPageGrids();
+          return;
+        }
+
+        const pill = e.target.closest("[data-filter-category]");
+        if (!pill) return;
+        state.onlyWishlist = false;
+        state.category = pill.dataset.filterCategory;
+        updateWishlistUI();
+        syncShopUrl();
+        renderCurrentPageGrids();
+      });
+
+      el.searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderShopProducts();
+      });
+
+      el.sortSelect.addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        renderShopProducts();
+      });
+
+      el.resetFiltersBtn.addEventListener("click", () => {
+        state.category = "Todos";
+        state.search = "";
+        state.sort = "featured";
+        state.onlyWishlist = false;
+        el.searchInput.value = "";
+        el.sortSelect.value = "featured";
+        updateWishlistUI();
+        syncShopUrl();
+        renderCurrentPageGrids();
+      });
+
+      el.wishlistNavBtn.addEventListener("click", () => {
+        state.onlyWishlist = !state.onlyWishlist;
+        updateWishlistUI();
+        syncShopUrl();
+        renderCurrentPageGrids();
+      });
+    }
 
     // Carrito Drawer
     el.openCartBtn.addEventListener("click", openCart);
     el.closeCartBtn.addEventListener("click", closeCart);
     el.cartBackdrop.addEventListener("click", closeCart);
-    el.cartBrowseBtn.addEventListener("click", () => {
-      closeCart();
-      document.getElementById("tienda").scrollIntoView({ behavior: "smooth" });
-    });
+    if (el.cartBrowseBtn && el.cartBrowseBtn.tagName === "BUTTON") {
+      el.cartBrowseBtn.addEventListener("click", closeCart);
+    }
 
     el.cartItems.addEventListener("click", (e) => {
       const dec = e.target.closest("[data-qty-dec]");
@@ -944,7 +1008,7 @@
         state.selectedVariants[state.modalProductId] = state.modalVariant;
         const product = PRODUCTS.find((p) => p.id === state.modalProductId);
         if (product) renderModalVariants(product);
-        renderProducts();
+        renderCurrentPageGrids();
       }
     });
 
@@ -997,17 +1061,19 @@
     });
 
     // Botones directos de WhatsApp
-    el.directWaBtn.addEventListener("click", openGeneralWhatsAppChat);
-    el.floatingWaBtn.addEventListener("click", openGeneralWhatsAppChat);
+    if (el.directWaBtn) el.directWaBtn.addEventListener("click", openGeneralWhatsAppChat);
+    if (el.floatingWaBtn) el.floatingWaBtn.addEventListener("click", openGeneralWhatsAppChat);
 
-    // Newsletter Club Bambi (visual)
-    el.clubForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      el.clubForm.reset();
-      showToast("¡Bienvenido al Club Bambi! 🐾");
-    });
+    // Newsletter Club Bambi
+    if (el.clubForm) {
+      el.clubForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        el.clubForm.reset();
+        showToast("¡Bienvenido al Club Bambi! 🐾");
+      });
+    }
 
-    // Cerrar drawers/modales con tecla Escape
+    // Escape cierra modales o carrito
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (!el.checkoutModalBackdrop.hidden) closeCheckoutModal();
@@ -1022,9 +1088,9 @@
      ======================================================================== */
   function init() {
     hydrateBrandCopy();
+    readShopUrlParams();
     renderCategoryShowcase();
-    renderFilterPills();
-    renderProducts();
+    renderCurrentPageGrids();
     updateWishlistUI();
     renderCart();
     bindEvents();

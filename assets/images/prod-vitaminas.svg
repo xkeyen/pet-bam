@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#FAF6EF"/>
+      <stop offset="100%" stop-color="#EDE3D5"/>
+    </radialGradient>
+    <linearGradient id="jarBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DDD2C2"/>
+      <stop offset="22%" stop-color="#FBF8F3"/>
+      <stop offset="55%" stop-color="#F2EAE0"/>
+      <stop offset="85%" stop-color="#D7C8B5"/>
+      <stop offset="100%" stop-color="#C5B49F"/>
+    </linearGradient>
+    <linearGradient id="capGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A65036"/>
+      <stop offset="30%" stop-color="#D77E62"/>
+      <stop offset="68%" stop-color="#C86D51"/>
+      <stop offset="100%" stop-color="#9A4930"/>
+    </linearGradient>
+    <linearGradient id="chewGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B97B48"/>
+      <stop offset="100%" stop-color="#7B4824"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+
+  <!-- Soft studio floor shadows -->
+  <ellipse cx="385" cy="618" rx="175" ry="30" fill="#8C765F" opacity="0.24" filter="url(#softShadow)"/>
+  <ellipse cx="535" cy="642" rx="115" ry="20" fill="#8C765F" opacity="0.22" filter="url(#softShadow)"/>
+
+  <!-- Apothecary Multivitamin Jar -->
+  <g transform="translate(235, 195)">
+    <!-- Cap -->
+    <rect x="38" y="0" width="224" height="58" rx="16" fill="url(#capGrad)"/>
+    <rect x="44" y="6" width="212" height="10" rx="5" fill="#FFFFFF" opacity="0.2"/>
+    <rect x="38" y="48" width="224" height="10" fill="#7C3823" opacity="0.28"/>
+
+    <!-- Neck -->
+    <rect x="52" y="56" width="196" height="24" fill="#CFC1AE"/>
+
+    <!-- Jar body -->
+    <rect x="10" y="76" width="280" height="340" rx="38" fill="url(#jarBody)" stroke="#D9CBB9" stroke-width="2"/>
+    <!-- Highlight glass sheen -->
+    <rect x="42" y="96" width="26" height="296" rx="13" fill="#FFFFFF" opacity="0.52"/>
+
+    <!-- Boutique Label -->
+    <rect x="28" y="138" width="244" height="218" rx="14" fill="#FFFDF9" stroke="#E5D9C8" stroke-width="1.5"/>
+    <rect x="28" y="138" width="244" height="32" rx="14" fill="#C86D51" opacity="0.12"/>
+    <text x="150" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" letter-spacing="3" fill="#B25A3F">BAMBI BOUTIQUE</text>
+
+    <text x="150" y="218" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#231F1D">Bambi Vital</text>
+    <text x="150" y="246" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#4D705E">MULTIVITAMÍNICO</text>
+
+    <line x1="78" y1="266" x2="222" y2="266" stroke="#E5D9C8" stroke-width="1.5"/>
+
+    <text x="150" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#6E645E">Vitaminas A · C · D3 · E · B</text>
+    <text x="150" y="314" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#6E645E">+ Probióticos Activos</text>
+
+    <rect x="86" y="328" width="128" height="22" rx="11" fill="#4D705E"/>
+    <text x="150" y="343" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#FFFFFF">60 / 120 CHEWS</text>
+  </g>
+
+  <!-- Soft Heart-shaped Chewable Vitamins scattered in front -->
+  <g transform="translate(470, 560)">
+    <path d="M40 22 C40 6 18 0 10 14 C2 28 24 44 40 58 C56 44 78 28 70 14 C62 0 40 6 40 22 Z" fill="url(#chewGrad)" stroke="#683B1C" stroke-width="1.5"/>
+    <ellipse cx="26" cy="20" rx="7" ry="4" fill="#D49A6A" opacity="0.45"/>
+  </g>
+  <g transform="translate(545, 588) rotate(22)">
+    <path d="M36 20 C36 6 16 0 9 13 C2 26 22 40 36 52 C50 40 70 26 63 13 C56 0 36 6 36 20 Z" fill="url(#chewGrad)" stroke="#683B1C" stroke-width="1.5"/>
+    <ellipse cx="24" cy="18" rx="6" ry="3.5" fill="#D49A6A" opacity="0.45"/>
+  </g>
+  <g transform="translate(425, 610) rotate(-18)">
+    <path d="M34 18 C34 5 15 0 8 12 C2 24 20 37 34 48 C48 37 66 24 60 12 C53 0 34 5 34 18 Z" fill="url(#chewGrad)" stroke="#683B1C" stroke-width="1.5"/>
+  </g>
+
+  <!-- Botanical Accent Leaves -->
+  <g opacity="0.88" transform="translate(155, 540) rotate(-25)">
+    <path d="M0 40 C20 5 65 0 95 25 C65 55 25 60 0 40 Z" fill="#5D806E"/>
+    <path d="M6 39 Q48 28 88 25" stroke="#FAF6EF" stroke-width="1.5" fill="none" opacity="0.6"/>
+  </g>
+</svg>
