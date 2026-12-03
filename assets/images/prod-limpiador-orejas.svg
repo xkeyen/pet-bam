@@ -38,7 +38,7 @@
 
     <!-- Minimalist Label -->
     <rect x="34" y="234" width="148" height="240" rx="12" fill="#FFFDF9" stroke="#E5D9C8" stroke-width="1.5"/>
-    <text x="108" y="264" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" letter-spacing="2.2" fill="#B25A3F">BAMBI BOUTIQUE</text>
+    <text x="108" y="264" text-anchor="middle" font-family="Georgia, serif" font-size="11.5" font-weight="700" letter-spacing="2.2" fill="#DC1424">BAMBIPET</text>
 
     <text x="108" y="308" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#231F1D">Limpiador</text>
     <text x="108" y="335" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#4D705E">Auricular</text>
@@ -47,8 +47,8 @@
     <text x="108" y="382" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#6E645E">Aloe Vera &amp; Caléndula</text>
     <text x="108" y="402" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" fill="#6E645E">Sin Alcohol · Suave</text>
 
-    <rect x="52" y="424" width="112" height="24" rx="12" fill="#F7E6DF"/>
-    <text x="108" y="440" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" fill="#B25A3F">IDEAL COCKER</text>
+    <rect x="46" y="424" width="124" height="24" rx="12" fill="#E6F4EC"/>
+    <text x="108" y="440" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1E7A48">USO SEMANAL</text>
   </g>
 
   <!-- Calendula Flower Accent -->

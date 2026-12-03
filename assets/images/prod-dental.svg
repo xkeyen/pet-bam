@@ -29,7 +29,7 @@
     <line x1="14" y1="48" x2="306" y2="48" stroke="#CBB9A0" stroke-width="2" stroke-dasharray="6 4"/>
     <rect x="34" y="102" width="252" height="236" rx="16" fill="#FFFDF9" stroke="#E5D9C8" stroke-width="1.5"/>
 
-    <text x="160" y="138" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" letter-spacing="2.8" fill="#4D705E">BAMBI BOUTIQUE</text>
+    <text x="160" y="138" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" letter-spacing="2.8" fill="#14214D">BAMBIPET</text>
     <text x="160" y="188" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#231F1D">Sticks Dentales</text>
     <text x="160" y="218" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="21" fill="#4D705E">Menta &amp; Clorofila</text>
 

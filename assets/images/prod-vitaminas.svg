@@ -50,9 +50,9 @@
     <!-- Boutique Label -->
     <rect x="28" y="138" width="244" height="218" rx="14" fill="#FFFDF9" stroke="#E5D9C8" stroke-width="1.5"/>
     <rect x="28" y="138" width="244" height="32" rx="14" fill="#C86D51" opacity="0.12"/>
-    <text x="150" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" letter-spacing="3" fill="#B25A3F">BAMBI BOUTIQUE</text>
+    <text x="150" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="15" font-weight="700" letter-spacing="3" fill="#DC1424">BAMBIPET</text>
 
-    <text x="150" y="218" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#231F1D">Bambi Vital</text>
+    <text x="150" y="218" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#14214D">Pro-Vital</text>
     <text x="150" y="246" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="2" fill="#4D705E">MULTIVITAMÍNICO</text>
 
     <line x1="78" y1="266" x2="222" y2="266" stroke="#E5D9C8" stroke-width="1.5"/>

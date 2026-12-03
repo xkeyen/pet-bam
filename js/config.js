@@ -1,32 +1,31 @@
 /**
  * ============================================================
- * CONFIGURACIÓN GENERAL DE BAMBI BOUTIQUE (PERÚ)
+ * CONFIGURACIÓN GENERAL — BAMBIPET PERÚ
  * ============================================================
- * Cambia estos valores fácilmente para personalizar tu tienda
- * antes de lanzarla a tus clientes.
+ * Cambia estos valores para personalizar tu tienda antes de
+ * publicarla o recibir pedidos reales por WhatsApp.
  */
 window.BAMBI_CONFIG = {
-  // Nombre de la tienda
-  storeName: "Bambi Boutique",
-  tagline: "Boutique Canina · Inspirada en Bambi (Cocker Spaniel)",
+  // Nombre comercial de la tienda
+  storeName: "BambiPet",
+  tagline: "La tienda online para perros felices",
 
   // ⚠️ IMPORTANTE: Reemplaza este número con tu WhatsApp real de Perú.
-  // Formato: Código de país (51 para Perú) + número de 9 dígitos, SIN "+" ni espacios.
-  // Ejemplo Perú: "51987654321"
+  // Formato: Código de país (51) + 9 dígitos, SIN "+" ni espacios.
   whatsappNumber: "51987654321",
 
-  // Moneda y formato de precios (Soles peruanos)
+  // Moneda (Soles peruanos)
   currencySymbol: "S/ ",
   currencyCode: "PEN",
   decimals: 2,
 
-  // Configuración de envíos (en Soles)
+  // Envíos (en Soles)
   freeShippingThreshold: 180.0,
   standardShippingCost: 15.0,
 
-  // Datos de contacto y redes (visibles en el footer)
-  instagramHandle: "@bambiboutique.pe",
-  contactEmail: "hola@bambiboutique.pe",
+  // Contacto y horarios
+  instagramHandle: "@bambipet.pe",
+  contactEmail: "hola@bambipet.pe",
   storeHours: "Lun a Sáb · 9:00 AM – 8:00 PM",
   cityLabel: "Lima y envíos a todo el Perú"
 };

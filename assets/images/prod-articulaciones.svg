@@ -38,7 +38,7 @@
 
     <!-- Cream Label -->
     <rect x="30" y="128" width="240" height="224" rx="14" fill="#FAF6EE"/>
-    <text x="150" y="158" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" letter-spacing="2.8" fill="#4D705E">BAMBI BOUTIQUE</text>
+    <text x="150" y="158" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" letter-spacing="2.8" fill="#14214D">BAMBIPET</text>
 
     <text x="150" y="206" text-anchor="middle" font-family="Georgia, serif" font-size="25" font-weight="700" fill="#231F1D">Condroprotector</text>
     <text x="150" y="234" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="21" fill="#C86D51">Articulaciones</text>

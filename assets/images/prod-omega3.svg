@@ -44,7 +44,7 @@
 
     <!-- Minimalist Cream Label -->
     <rect x="30" y="232" width="176" height="232" rx="10" fill="#FAF6EE" stroke="#E2D5C3" stroke-width="1.5"/>
-    <text x="118" y="264" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700" letter-spacing="2.5" fill="#B25A3F">BAMBI BOUTIQUE</text>
+    <text x="118" y="264" text-anchor="middle" font-family="Georgia, serif" font-size="12" font-weight="700" letter-spacing="2.5" fill="#DC1424">BAMBIPET</text>
     <line x1="60" y1="278" x2="176" y2="278" stroke="#E2D5C3" stroke-width="1.2"/>
 
     <text x="118" y="318" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#231F1D">Aceite de</text>

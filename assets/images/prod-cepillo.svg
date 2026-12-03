@@ -58,7 +58,7 @@
 
     <!-- Cream Label -->
     <rect x="24" y="176" width="126" height="196" rx="10" fill="#FAF6EE" stroke="#E4D7C5" stroke-width="1.5"/>
-    <text x="87" y="204" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="700" letter-spacing="2" fill="#B25A3F">BAMBI BOUTIQUE</text>
+    <text x="87" y="204" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" font-weight="700" letter-spacing="2" fill="#DC1424">BAMBIPET</text>
     <text x="87" y="246" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-weight="700" fill="#231F1D">Bruma</text>
     <text x="87" y="272" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="17" fill="#4D705E">Desenredante</text>
     <line x1="48" y1="292" x2="126" y2="292" stroke="#E4D7C5" stroke-width="1.2"/>

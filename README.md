@@ -1,16 +1,12 @@
-# Bambi Boutique Perú 🐾
+# BambiPet Perú 🐾
 
-Tienda online boutique para perros inspirada en **Bambi** (Cocker Spaniel), diseñada para Perú con precios en **Soles (S/)**, catálogo completo de 16 productos (incluyendo vitaminas, Omega-3, condroprotectores, cuidado para orejas largas, paseo, descanso y snacks), carrito persistente y checkout directo a **WhatsApp**.
+Tienda online comercial de productos para perros en Perú, con precios en **Soles (S/)**, diseño multipágina, catálogo de 16 productos (vitaminas, suplementos Omega-3, paseo, descanso, alimentación, juguetes, cuidado e higiene), filtros por categoría y ofertas, carrito persistente y checkout directo por **WhatsApp**.
 
-## Estructura multipágina
+## Estructura
 
-- `index.html` — Portada principal con Bambi (Cocker Spaniel), categorías interactivas, productos más vendidos, línea de vitaminas, historia de marca y reseñas.
-- `tienda.html` — Página dedicada del catálogo completo con filtros por categoría, búsqueda en vivo, ordenamiento y favoritos.
-- `css/styles.css` — Sistema de diseño editorial responsivo (HTML5 + CSS3 puro, sin frameworks).
-- `js/config.js` — Configuración rápida del número de WhatsApp (`+51`), moneda (`S/`) y montos de envío.
-- `js/products.js` — Catálogo de 16 productos con variantes, precios en Soles y beneficios.
-- `js/app.js` — Lógica compartida entre Inicio y Tienda (`localStorage` para carrito y favoritos + generación de pedido por WhatsApp).
-
-## Personalización rápida
-
-Edita `js/config.js` y reemplaza `whatsappNumber` con tu número de Perú (`51` + 9 dígitos, sin `+` ni espacios).
+- `index.html` — Portada comercial con slider promocional, ofertas web, productos más vendidos, banners por categoría y bloque de satisfacción garantizada.
+- `tienda.html` — Página dedicada del catálogo completo con buscador, filtros por categoría/ofertas/favoritos y ordenamiento.
+- `css/styles.css` — Estilos responsivos (HTML5 + CSS3 puro, sin frameworks externos).
+- `js/config.js` — Configuración del número de WhatsApp (`51` + 9 dígitos), moneda (`S/`) y montos de envío.
+- `js/products.js` — Catálogo editable de 16 productos con variantes y precios en Soles.
+- `js/app.js` — Lógica interactiva compartida entre Inicio y Tienda (`localStorage` + generación de pedido por WhatsApp).

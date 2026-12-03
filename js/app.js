@@ -1,11 +1,11 @@
 /**
  * ============================================================
- * BAMBI BOUTIQUE PERÚ — LÓGICA MULTIPÁGINA (INICIO + TIENDA)
+ * BAMBIPET PERÚ — LÓGICA MULTIPÁGINA (INICIO + TIENDA)
  * ============================================================
  * Vanilla JS puro (ES6+), sin frameworks ni dependencias.
- * Comparte carrito, favoritos y datos del cliente entre index.html
- * y tienda.html vía localStorage, con precios en Soles (S/) y
- * checkout directo por WhatsApp.
+ * Incluye: slider promocional, buscador global en header,
+ * filtros por categoría y ofertas, favoritos, carrito persistente
+ * entre páginas y checkout en Soles (S/) por WhatsApp.
  */
 (function () {
   "use strict";
@@ -15,28 +15,27 @@
   const PAGE = document.body.dataset.page || "home";
 
   const STORAGE_KEYS = {
-    CART: "bambi_boutique_cart_v2",
-    WISHLIST: "bambi_boutique_wishlist_v2",
-    CUSTOMER: "bambi_boutique_customer_v2"
+    CART: "bambipet_cart_v3",
+    WISHLIST: "bambipet_wishlist_v3",
+    CUSTOMER: "bambipet_customer_v3"
   };
 
-  // Iconos SVG minimalistas por categoría
   const CATEGORY_ICONS = {
-    "Salud & Vitaminas": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.5 7.7 4.2 4.5 7.5 4.5c2 0 3.5 1 4.5 2.5 1-1.5 2.5-2.5 4.5-2.5 3.3 0 6 3.2 4.5 7-2 5-9 9.5-9 9.5z"/><line x1="12" y1="10" x2="12" y2="16"/><line x1="9" y1="13" x2="15" y2="13"/></svg>`,
-    Paseo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/><path d="M12 11v4"/></svg>`,
-    Descanso: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
-    Alimentación: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18l-2 5H5l-2-5z"/><path d="M7 15a5 5 0 0 1 10 0"/></svg>`,
-    Juguetes: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c4.2 3.2 8.6 3.2 12.8 0"/><path d="M5.6 18.4c4.2-3.2 8.6-3.2 12.8 0"/></svg>`,
-    Cuidado: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
-    Accesorios: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
+    "Salud & Vitaminas": `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.5 7.7 4.2 4.5 7.5 4.5c2 0 3.5 1 4.5 2.5 1-1.5 2.5-2.5 4.5-2.5 3.3 0 6 3.2 4.5 7-2 5-9 9.5-9 9.5z"/><line x1="12" y1="10" x2="12" y2="16"/><line x1="9" y1="13" x2="15" y2="13"/></svg>`,
+    Paseo: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/><path d="M12 11v4"/></svg>`,
+    Descanso: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+    Alimentación: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18l-2 5H5l-2-5z"/><path d="M7 15a5 5 0 0 1 10 0"/></svg>`,
+    Juguetes: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c4.2 3.2 8.6 3.2 12.8 0"/><path d="M5.6 18.4c4.2-3.2 8.6-3.2 12.8 0"/></svg>`,
+    Cuidado: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
+    Accesorios: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
   };
 
-  // Estado compartido
   const state = {
     category: "Todos",
     search: "",
     sort: "featured",
     onlyWishlist: false,
+    onlyOffers: false,
     cart: loadStorage(STORAGE_KEYS.CART, []),
     wishlist: loadStorage(STORAGE_KEYS.WISHLIST, []),
     selectedVariants: {},
@@ -44,21 +43,31 @@
     modalVariant: null,
     modalQty: 1,
     lastWhatsAppUrl: "",
-    lastWhatsAppMessage: ""
+    lastWhatsAppMessage: "",
+    activeSlide: 0
   };
 
   PRODUCTS.forEach((p) => {
     state.selectedVariants[p.id] = p.variants[0];
   });
 
-  // Referencias al DOM (algunas existen solo en home o solo en shop)
   const el = {
     announcementText: document.getElementById("announcement-text"),
     navProductsCount: document.getElementById("nav-products-count"),
+    headerSearchForm: document.getElementById("header-search-form"),
+    headerSearchInput: document.getElementById("header-search-input"),
+
+    // Home slider & sections
+    heroSlider: document.getElementById("hero-slider"),
+    sliderPrev: document.getElementById("slider-prev"),
+    sliderNext: document.getElementById("slider-next"),
+    sliderDots: document.getElementById("slider-dots"),
+    heroWaBtn: document.getElementById("hero-wa-btn"),
     categoryCards: document.getElementById("category-cards"),
     featuredGrid: document.getElementById("featured-grid"),
 
     // Shop page elements
+    shopTopCatNav: document.getElementById("shop-top-cat-nav"),
     filterPills: document.getElementById("filter-pills"),
     productGrid: document.getElementById("product-grid"),
     emptyCatalog: document.getElementById("empty-catalog"),
@@ -169,8 +178,7 @@
 
   function getWhatsAppBaseUrl(message) {
     const cleanPhone = String(CONFIG.whatsappNumber || "").replace(/[^\d]/g, "");
-    const encoded = encodeURIComponent(message);
-    return `https://wa.me/${cleanPhone}?text=${encoded}`;
+    return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`;
   }
 
   function showToast(message) {
@@ -205,9 +213,9 @@
 
   function hydrateBrandCopy() {
     if (el.announcementText) {
-      el.announcementText.innerHTML = `En pedidos desde <strong>${formatPrice(
+      el.announcementText.innerHTML = `¡10% dto. en tu primera compra web! Usa el código <span class="promo-code-chip">PRIMERA10</span> al pedir por WhatsApp · Envío gratis desde <strong>${formatPrice(
         CONFIG.freeShippingThreshold
-      )}</strong> · Envíos a Lima y todo el Perú por WhatsApp`;
+      )}</strong>`;
     }
     if (el.navProductsCount) el.navProductsCount.textContent = String(PRODUCTS.length);
     if (el.footerHours && CONFIG.storeHours) el.footerHours.textContent = CONFIG.storeHours;
@@ -225,7 +233,42 @@
   }
 
   /* ========================================================================
-     TARJETA DE PRODUCTO REUTILIZABLE (MISMA PRESENTACIÓN EN INICIO Y TIENDA)
+     HERO SLIDER PROMOCIONAL (INICIO)
+     ======================================================================== */
+  function initHeroSlider() {
+    if (!el.heroSlider) return;
+    const slides = Array.from(el.heroSlider.querySelectorAll(".hero-slide"));
+    const dots = Array.from(el.heroSlider.querySelectorAll(".slider-dot"));
+    if (slides.length <= 1) return;
+
+    function goToSlide(index) {
+      state.activeSlide = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("active", i === state.activeSlide));
+      dots.forEach((d, i) => d.classList.toggle("active", i === state.activeSlide));
+    }
+
+    if (el.sliderPrev) {
+      el.sliderPrev.addEventListener("click", () => goToSlide(state.activeSlide - 1));
+    }
+    if (el.sliderNext) {
+      el.sliderNext.addEventListener("click", () => goToSlide(state.activeSlide + 1));
+    }
+    if (el.sliderDots) {
+      el.sliderDots.addEventListener("click", (e) => {
+        const dot = e.target.closest("[data-slide]");
+        if (dot) goToSlide(Number(dot.dataset.slide));
+      });
+    }
+
+    let timer = setInterval(() => goToSlide(state.activeSlide + 1), 6500);
+    el.heroSlider.addEventListener("mouseenter", () => clearInterval(timer));
+    el.heroSlider.addEventListener("mouseleave", () => {
+      timer = setInterval(() => goToSlide(state.activeSlide + 1), 6500);
+    });
+  }
+
+  /* ========================================================================
+     TARJETA DE PRODUCTO REUTILIZABLE (PRESENTACIÓN CONSERVADA)
      ======================================================================== */
   function buildProductCardHtml(product) {
     const isLiked = state.wishlist.includes(product.id);
@@ -315,7 +358,7 @@
   }
 
   /* ========================================================================
-     RENDER DE PÁGINA INICIO (index.html)
+     INICIO (index.html)
      ======================================================================== */
   function renderCategoryShowcase() {
     if (!el.categoryCards) return;
@@ -342,22 +385,36 @@
   }
 
   /* ========================================================================
-     RENDER DE PÁGINA TIENDA (tienda.html)
+     TIENDA (tienda.html)
      ======================================================================== */
   function readShopUrlParams() {
     if (PAGE !== "shop") return;
     const params = new URLSearchParams(window.location.search);
     const catParam = params.get("cat");
     const favParam = params.get("favoritos");
+    const offerParam = params.get("ofertas");
+    const queryParam = params.get("q");
+
+    if (queryParam) {
+      state.search = queryParam;
+      if (el.searchInput) el.searchInput.value = queryParam;
+      if (el.headerSearchInput) el.headerSearchInput.value = queryParam;
+    }
 
     if (favParam === "1" || favParam === "true") {
       state.onlyWishlist = true;
+      state.onlyOffers = false;
+      state.category = "Todos";
+    } else if (offerParam === "1" || offerParam === "true") {
+      state.onlyOffers = true;
+      state.onlyWishlist = false;
       state.category = "Todos";
     } else if (catParam) {
       const validCats = getCategories().map((c) => c.name);
       if (validCats.includes(catParam)) {
         state.category = catParam;
         state.onlyWishlist = false;
+        state.onlyOffers = false;
       }
     }
   }
@@ -368,23 +425,38 @@
       const url = new URL(window.location.href);
       url.searchParams.delete("cat");
       url.searchParams.delete("favoritos");
-      if (state.onlyWishlist) {
-        url.searchParams.set("favoritos", "1");
-      } else if (state.category !== "Todos") {
-        url.searchParams.set("cat", state.category);
-      }
+      url.searchParams.delete("ofertas");
+      url.searchParams.delete("q");
+      if (state.onlyWishlist) url.searchParams.set("favoritos", "1");
+      else if (state.onlyOffers) url.searchParams.set("ofertas", "1");
+      else if (state.category !== "Todos") url.searchParams.set("cat", state.category);
+      if (state.search.trim()) url.searchParams.set("q", state.search.trim());
       window.history.replaceState({}, "", url.toString());
     } catch {
-      // Ignora si se abre desde file:// donde algunos navegadores restringen replaceState
+      // file:// puede restringir replaceState
     }
+  }
+
+  function updateShopTopNavActive() {
+    if (!el.shopTopCatNav) return;
+    const links = el.shopTopCatNav.querySelectorAll("[data-top-cat]");
+    links.forEach((link) => {
+      const target = link.dataset.topCat;
+      const active =
+        (state.onlyOffers && target === "Ofertas") ||
+        (!state.onlyOffers && !state.onlyWishlist && state.category === target);
+      link.classList.toggle("active", active);
+    });
   }
 
   function renderFilterPills() {
     if (!el.filterPills) return;
     const categories = ["Todos", ...getCategories().map((c) => c.name)];
-    el.filterPills.innerHTML = categories
+    const offersCount = PRODUCTS.filter((p) => p.originalPrice).length;
+
+    let html = categories
       .map((cat) => {
-        const isActive = !state.onlyWishlist && state.category === cat;
+        const isActive = !state.onlyWishlist && !state.onlyOffers && state.category === cat;
         return `
           <button
             type="button"
@@ -399,23 +471,37 @@
       })
       .join("");
 
+    html += `
+      <button
+        type="button"
+        role="tab"
+        aria-selected="${state.onlyOffers}"
+        class="filter-pill ${state.onlyOffers ? "active" : ""}"
+        data-filter-offers="true"
+      >
+        Ofertas 🔥 (${offersCount})
+      </button>
+    `;
+
     if (state.onlyWishlist) {
-      el.filterPills.innerHTML += `
+      html += `
         <button type="button" class="filter-pill active" data-clear-wishlist-filter="true">
           ♥ Mis favoritos (${state.wishlist.length}) ✕
         </button>
       `;
     }
+
+    el.filterPills.innerHTML = html;
+    updateShopTopNavActive();
   }
 
   function getFilteredProducts() {
     const query = state.search.trim().toLowerCase();
 
     const list = PRODUCTS.filter((product) => {
-      if (state.onlyWishlist && !state.wishlist.includes(product.id)) {
-        return false;
-      }
-      if (!state.onlyWishlist && state.category !== "Todos" && product.category !== state.category) {
+      if (state.onlyWishlist && !state.wishlist.includes(product.id)) return false;
+      if (state.onlyOffers && !product.originalPrice) return false;
+      if (!state.onlyWishlist && !state.onlyOffers && state.category !== "Todos" && product.category !== state.category) {
         return false;
       }
       if (query) {
@@ -457,9 +543,12 @@
       if (state.onlyWishlist) {
         el.activeCategoryKicker.textContent = "Tus elegidos";
         el.activeCategoryTitle.textContent = "Productos favoritos";
+      } else if (state.onlyOffers) {
+        el.activeCategoryKicker.textContent = "Descuentos activos";
+        el.activeCategoryTitle.textContent = "Ofertas Web 🔥";
       } else if (state.category === "Todos") {
-        el.activeCategoryKicker.textContent = "Toda la tienda";
-        el.activeCategoryTitle.textContent = "Explora todos los productos";
+        el.activeCategoryKicker.textContent = "Catálogo completo";
+        el.activeCategoryTitle.textContent = "Todos los productos";
       } else {
         el.activeCategoryKicker.textContent = "Categoría seleccionada";
         el.activeCategoryTitle.textContent = state.category;
@@ -753,7 +842,7 @@
   }
 
   /* ========================================================================
-     PEDIDO Y REDIRECCIÓN A WHATSAPP (PERÚ · SOLES)
+     WHATSAPP CHECKOUT (PERÚ · SOLES)
      ======================================================================== */
   function persistCustomerFields() {
     saveStorage(STORAGE_KEYS.CUSTOMER, {
@@ -805,7 +894,7 @@
     if (hasDetails) {
       lines.push("", `📋 *Datos de entrega*`);
       if (customerName) lines.push(`• Cliente: ${customerName}`);
-      if (petName) lines.push(`• Perrito: ${petName} 🐶`);
+      if (petName) lines.push(`• Mascota: ${petName} 🐶`);
       if (delivery) lines.push(`• Modalidad: ${delivery}`);
       if (address) lines.push(`• Distrito / Ciudad: ${address}`);
       if (notes) lines.push(`• Notas: ${notes}`);
@@ -837,7 +926,7 @@
   }
 
   function openGeneralWhatsAppChat() {
-    const msg = `🐾 ¡Hola ${CONFIG.storeName}! Estoy visitando la tienda online y me gustaría recibir asesoría para elegir un producto o vitamina para mi perrito.`;
+    const msg = `🐾 ¡Hola ${CONFIG.storeName}! Estoy visitando su tienda online y quisiera asesoría para elegir productos para mi perro.`;
     window.open(getWhatsAppBaseUrl(msg), "_blank", "noopener,noreferrer");
   }
 
@@ -890,6 +979,31 @@
   }
 
   function bindEvents() {
+    // Buscador global en el header
+    if (el.headerSearchForm && el.headerSearchInput) {
+      el.headerSearchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = el.headerSearchInput.value.trim();
+        if (PAGE === "shop") {
+          state.search = q;
+          if (el.searchInput) el.searchInput.value = q;
+          syncShopUrl();
+          renderShopProducts();
+          document.getElementById("tienda").scrollIntoView({ behavior: "smooth" });
+        } else {
+          window.location.href = q ? `tienda.html?q=${encodeURIComponent(q)}` : "tienda.html";
+        }
+      });
+
+      if (PAGE === "shop") {
+        el.headerSearchInput.addEventListener("input", (e) => {
+          state.search = e.target.value;
+          if (el.searchInput) el.searchInput.value = state.search;
+          renderShopProducts();
+        });
+      }
+    }
+
     // Menú móvil
     el.mobileMenuBtn.addEventListener("click", () => {
       const isHidden = el.mobileNav.hidden;
@@ -904,11 +1018,11 @@
       }
     });
 
-    // Interacciones en grillas de productos (destacados en inicio o catálogo completo en tienda)
+    // Grillas de productos
     attachProductGridEvents(el.featuredGrid);
     attachProductGridEvents(el.productGrid);
 
-    // Eventos exclusivos de la página Tienda (tienda.html)
+    // Eventos exclusivos de tienda.html
     if (PAGE === "shop") {
       el.filterPills.addEventListener("click", (e) => {
         const clearWish = e.target.closest("[data-clear-wishlist-filter]");
@@ -920,9 +1034,21 @@
           return;
         }
 
+        const offerBtn = e.target.closest("[data-filter-offers]");
+        if (offerBtn) {
+          state.onlyOffers = !state.onlyOffers;
+          state.onlyWishlist = false;
+          if (state.onlyOffers) state.category = "Todos";
+          updateWishlistUI();
+          syncShopUrl();
+          renderCurrentPageGrids();
+          return;
+        }
+
         const pill = e.target.closest("[data-filter-category]");
         if (!pill) return;
         state.onlyWishlist = false;
+        state.onlyOffers = false;
         state.category = pill.dataset.filterCategory;
         updateWishlistUI();
         syncShopUrl();
@@ -931,6 +1057,7 @@
 
       el.searchInput.addEventListener("input", (e) => {
         state.search = e.target.value;
+        if (el.headerSearchInput) el.headerSearchInput.value = state.search;
         renderShopProducts();
       });
 
@@ -944,7 +1071,9 @@
         state.search = "";
         state.sort = "featured";
         state.onlyWishlist = false;
+        state.onlyOffers = false;
         el.searchInput.value = "";
+        if (el.headerSearchInput) el.headerSearchInput.value = "";
         el.sortSelect.value = "featured";
         updateWishlistUI();
         syncShopUrl();
@@ -953,13 +1082,14 @@
 
       el.wishlistNavBtn.addEventListener("click", () => {
         state.onlyWishlist = !state.onlyWishlist;
+        if (state.onlyWishlist) state.onlyOffers = false;
         updateWishlistUI();
         syncShopUrl();
         renderCurrentPageGrids();
       });
     }
 
-    // Carrito Drawer
+    // Carrito
     el.openCartBtn.addEventListener("click", openCart);
     el.closeCartBtn.addEventListener("click", closeCart);
     el.cartBackdrop.addEventListener("click", closeCart);
@@ -969,19 +1099,11 @@
 
     el.cartItems.addEventListener("click", (e) => {
       const dec = e.target.closest("[data-qty-dec]");
-      if (dec) {
-        updateCartItemQty(dec.dataset.qtyDec, -1);
-        return;
-      }
+      if (dec) return updateCartItemQty(dec.dataset.qtyDec, -1);
       const inc = e.target.closest("[data-qty-inc]");
-      if (inc) {
-        updateCartItemQty(inc.dataset.qtyInc, 1);
-        return;
-      }
+      if (inc) return updateCartItemQty(inc.dataset.qtyInc, 1);
       const rem = e.target.closest("[data-remove-cart]");
-      if (rem) {
-        removeCartItem(rem.dataset.removeCart);
-      }
+      if (rem) return removeCartItem(rem.dataset.removeCart);
     });
 
     el.clearCartBtn.addEventListener("click", clearCart);
@@ -990,9 +1112,7 @@
       input.addEventListener("change", persistCustomerFields);
     });
 
-    el.whatsappCheckoutBtn.addEventListener("click", () => {
-      triggerWhatsAppCheckout(state.cart);
-    });
+    el.whatsappCheckoutBtn.addEventListener("click", () => triggerWhatsAppCheckout(state.cart));
 
     // Modal Vista Rápida
     el.closeProductModal.addEventListener("click", closeProductModal);
@@ -1060,20 +1180,20 @@
       }
     });
 
-    // Botones directos de WhatsApp
+    // Botones WhatsApp directos
     if (el.directWaBtn) el.directWaBtn.addEventListener("click", openGeneralWhatsAppChat);
     if (el.floatingWaBtn) el.floatingWaBtn.addEventListener("click", openGeneralWhatsAppChat);
+    if (el.heroWaBtn) el.heroWaBtn.addEventListener("click", openGeneralWhatsAppChat);
 
-    // Newsletter Club Bambi
+    // Newsletter
     if (el.clubForm) {
       el.clubForm.addEventListener("submit", (e) => {
         e.preventDefault();
         el.clubForm.reset();
-        showToast("¡Bienvenido al Club Bambi! 🐾");
+        showToast("¡Suscripción registrada! Usa PRIMERA10 en WhatsApp 🐾");
       });
     }
 
-    // Escape cierra modales o carrito
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (!el.checkoutModalBackdrop.hidden) closeCheckoutModal();
@@ -1083,12 +1203,10 @@
     });
   }
 
-  /* ========================================================================
-     INICIALIZACIÓN
-     ======================================================================== */
   function init() {
     hydrateBrandCopy();
     readShopUrlParams();
+    initHeroSlider();
     renderCategoryShowcase();
     renderCurrentPageGrids();
     updateWishlistUI();
